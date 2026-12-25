@@ -47,13 +47,12 @@ h2{margin:8px 0 0;font-size:17px}
 #doc{grid-area:d;position:relative;overflow:hidden;touch-action:none}
 .bar{grid-area:b;display:flex;gap:6px;padding:6px 8px}
 .bar button{padding:0 8px;min-width:76px;min-height:42px}
-/* 눕혔을 때: 번역 줄 오른쪽 끝에 말하기(윗줄), 크게·설정(아랫줄) */
+/* 눕혔을 때: 번역 줄 오른쪽 끝에 말하기, 설정을 위아래로 */
 @media(orientation:landscape){
- #work:not(.nodoc) .bar{display:grid;grid-template-columns:auto auto;grid-auto-rows:minmax(0,46px);align-content:center}
- #work:not(.nodoc) .bar button{min-width:58px;padding:0 6px;min-height:0}
- #work:not(.nodoc) #mic{grid-column:span 2}
- #work.full .bar{grid-area:d;z-index:3;justify-self:end;align-self:start;margin:8px;padding:6px;border-radius:18px;background:#111b3ecc}
- #work.full #tr{margin-right:156px}
+ #work:not(.nodoc) .bar{display:grid;grid-auto-rows:minmax(0,1fr);padding:8px}
+ #work:not(.nodoc) .bar button{min-width:84px;padding:0 6px;min-height:0;max-height:96px}
+ #work.full .bar{grid-area:d;z-index:3;justify-self:end;align-self:start;margin:8px;padding:6px;grid-auto-rows:44px;border-radius:18px;background:#111b3ecc}
+ #work.full #tr{margin-right:112px}
 }
 #boxes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 .bx{min-height:0;display:flex;flex-direction:column;padding:4px 8px 2px;border-inline-end:1px solid #ffffff2e}
@@ -90,7 +89,7 @@ button.bx.add{align-items:center;justify-content:center;border-width:0 1px 0 0;b
  #work{--cut:46%;grid-template:var(--cut) 14px minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"t" "v" "d" "b"}
  #work.full{grid-template:minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"d" "b"}
  .bar button{min-width:0;flex:1 1 auto;padding:0 4px}
- #boxes{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+ #boxes{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
  .bx{border-bottom:1px solid #ffffff2e}
  #work.nodoc #boxes{grid-template-columns:minmax(0,1fr)}
 }
@@ -119,7 +118,7 @@ button.bx.add,button.bx.add:last-child{border-style:dashed;background:#0c153826;
   <p class="err" id="herr" role="alert"></p>
   <h2>번역할 언어</h2>
   <div class="chips" data-chips></div>
-  <p class="muted">2~3개가 보기 좋습니다. 자료는 이 휴대폰 안에서만 열리고 인터넷에 올라가지 않습니다.</p>
+  <p class="muted">한국어 옆에 2개까지 나옵니다. 다른 언어를 누르면 먼저 고른 것과 바뀝니다. 자료는 이 휴대폰 안에서만 열리고 인터넷에 올라가지 않습니다.</p>
   <h2>번역 방식</h2>
   <p class="muted" id="lk"></p>
   <button id="inst" class="hidden" type="button">홈 화면에 앱으로 설치</button>
@@ -144,7 +143,6 @@ button.bx.add,button.bx.add:last-child{border-style:dashed;background:#0c153826;
   <div class="bar">
     <button id="home2" type="button" class="hidden" aria-label="나가기">←</button>
     <button id="mic" type="button">말하기</button>
-    <button id="fullb" type="button">크게</button>
     <button id="lang" type="button">설정</button>
   </div>
 </main>
@@ -153,6 +151,8 @@ button.bx.add,button.bx.add:last-child{border-style:dashed;background:#0c153826;
   <h1>설정</h1>
   <h2>번역할 언어</h2>
   <div class="chips" data-chips></div>
+  <div id="szw"><h2>화면 크기</h2>
+  <div class="chips" id="sz" style="margin-top:14px"></div></div>
   <h2>글자 크기</h2>
   <div class="chips"><button id="dn" type="button">가− 작게</button><button id="up" type="button">가+ 크게</button></div>
   <h2>번역이 사라지는 시간</h2>
@@ -175,7 +175,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const st={get(k,d){try{const v=localStorage.getItem('qapp-'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('qapp-'+k,JSON.stringify(v))}catch{}}};
 const rid=()=>Math.random().toString(36).slice(2,12);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let ls=st.get('ls',['vi','zh','uz']).filter(L),fs=st.get('fs2',19),keep=st.get('keep',10); // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
+let ls=st.get('ls',['vi','zh']).filter(L).slice(0,2),fs=st.get('fs2',24),size=st.get('size','m'),keep=st.get('keep',10); // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
 if(!ls.length)ls=['vi'];
 
 /* ---------- 관리자 PC 연결 (있으면 PC 브라우저가 번역: 한도 없음) ---------- */
@@ -231,8 +231,8 @@ const note=t=>{$('note').textContent=t||'';if(t)$('tr').classList.remove('quiet'
 /* ---------- 번역 칸 ---------- */
 function boxes(){
   document.documentElement.style.setProperty('--fs',fs+'px');
-  $('boxes').style.setProperty('--n',ls.length>4?Math.ceil((ls.length+1)/2):Math.max(3,ls.length)+1);
-  $('boxes').innerHTML=['ko',...ls].map(c=>`<div class="bx"><small>${c==='ko'?'한국어':esc(L(c).n)}</small><div class="bt" data-b="${c}" lang="${c}"></div></div>`).join('')+Array(Math.max(0,3-ls.length)).fill('<button class="bx add" type="button" data-add="1">+ 언어</button>').join('');draw();
+  $('boxes').style.setProperty('--n',3);
+  $('boxes').innerHTML=['ko',...ls].map(c=>`<div class="bx"><small>${c==='ko'?'한국어':esc(L(c).n)}</small><div class="bt" data-b="${c}" lang="${c}"></div></div>`).join('')+Array(2-ls.length).fill('<button class="bx add" type="button" data-add="1">+ 언어</button>').join('');draw();
 }
 const showing=i=>!keep||Date.now()-i.at<keep*1000;let vis='';
 setInterval(()=>{const v=items.filter(showing).length+'/'+items.length;if(v!==vis){vis=v;draw()}},400);
@@ -255,7 +255,10 @@ function setBg(el,w,h){
   else{x=document.createElement('canvas');x.width=48;x.height=27;x.getContext('2d').drawImage(el,0,0,48,27);w=48;h=27}
   const k=Math.max(b.clientWidth/w,b.clientHeight/h);x.style.cssText+=`;width:${w}px;height:${h}px;transform:scale(${k}) translate(-50%,-50%)`;b.replaceChildren(x);
 }
-function chips(){$('kc').innerHTML=[10,20,30,0].map(n=>`<button type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');for(const e of document.querySelectorAll('[data-chips]'))e.innerHTML=LANGS.map(l=>`<button type="button" data-c="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')}
+/* 화면 크기: 번역 창 높이(%) 또는 자료만 크게 */
+const SZ={s:['번역 창 작게',28,36],m:['번역 창 보통',38,46],l:['번역 창 크게',52,60],full:['자료만 크게']};
+function setSize(){const z=SZ[size]||SZ.m,w=$('work');w.classList.toggle('full',size==='full'&&!w.classList.contains('nodoc'));if(z[1])w.style.setProperty('--cut',z[matchMedia('(orientation:portrait)').matches?2:1]+'%');draw()}
+function chips(){$('sz').innerHTML=Object.entries(SZ).map(([k,v])=>`<button type="button" data-sz="${k}" aria-pressed="${k===size}">${v[0]}</button>`).join('');$('kc').innerHTML=[10,20,30,0].map(n=>`<button type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');for(const e of document.querySelectorAll('[data-chips]'))e.innerHTML=LANGS.map(l=>`<button type="button" data-c="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')}
 
 /* ---------- 음성 인식 ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,AND=/Android/i.test(navigator.userAgent);
@@ -346,12 +349,12 @@ function zoom(k,cx,cy){const m=fitK();k=Math.min(m*8,Math.max(m,k));view.x=cx-(c
   v.addEventListener('pointermove',e=>{if(!drag)return;const r=W.getBoundingClientRect(),c=x=>Math.min(75,Math.max(matchMedia('(orientation:portrait)').matches?18:28,x));
     W.style.setProperty('--cut',c((e.clientY-r.top)/r.height*100)+'%');draw()});
   for(const t of ['pointerup','pointercancel'])v.addEventListener(t,()=>drag=false);
-  matchMedia('(orientation:portrait)').addEventListener('change',()=>{W.style.removeProperty('--cut');draw();if(pages.length)setBg($('page').firstElementChild,base.w,base.h)});
+  matchMedia('(orientation:portrait)').addEventListener('change',()=>{setSize();if(pages.length)setBg($('page').firstElementChild,base.w,base.h)});
 }
 /* ---------- 화면 이동 ---------- */
 let wake=null;const lock=()=>navigator.wakeLock?.request('screen').then(w=>wake=w).catch(()=>{});
 function enter(doc){
-  $('home').classList.add('hidden');$('work').classList.remove('hidden','full');$('work').classList.toggle('nodoc',!doc);$('work').style.removeProperty('--cut');$('fullb').classList.toggle('hidden',!doc);$('home2').classList.toggle('hidden',doc);$('fullb').textContent='크게';boxes();lock();
+  $('home').classList.add('hidden');$('work').classList.remove('hidden','full');$('work').classList.toggle('nodoc',!doc);$('home2').classList.toggle('hidden',doc);$('szw').classList.toggle('hidden',!doc);boxes();setSize();lock();
   if(!history.state)history.pushState({w:1},''); // 휴대폰 뒤로 가기로 첫 화면
   fsAuto=true;if(doc)goFs();fsUI();
 }
@@ -370,15 +373,15 @@ addEventListener('popstate',()=>{if(!$('work').classList.contains('hidden'))leav
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('work').classList.contains('hidden'))lock()});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c){const c=b.dataset.c;if(ls.includes(c)&&ls.length===1)return;ls=ls.includes(c)?ls.filter(x=>x!==c):LANGS.map(l=>l.c).filter(x=>x===c||ls.includes(x));st.set('ls',ls);chips();return}
+  if(b.dataset.c){const c=b.dataset.c;if(ls.includes(c)&&ls.length===1)return;ls=ls.includes(c)?ls.filter(x=>x!==c):[...ls,c].slice(-2);st.set('ls',ls);chips();return}
   if(b.dataset.add){$('pick').classList.remove('hidden');return}
+  if(b.dataset.sz){size=b.dataset.sz;st.set('size',size);chips();setSize();return}
   if(b.dataset.kp){keep=+b.dataset.kp;st.set('keep',keep);chips();draw();return}
   switch(b.id){
     case 'open':$('file').value='';$('file').click();break;
     case 'only':close_();enter(false);break;
     case 'back':case 'home2':leave();break;
     case 'prev':go(cur-1);break;case 'next':go(cur+1);break;
-    case 'fullb':{const f=$('work').classList.toggle('full');b.textContent=f?'나눠 보기':'크게';draw();break}
     case 'mic':mic();break;
     case 'lang':$('pick').classList.remove('hidden');break;
     case 'pickOk':$('pick').classList.add('hidden');boxes();for(const i of items.slice(-3))fillIn(i,ls);break;
@@ -394,7 +397,7 @@ if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('ios').class
 chips();drawLk();
 if(location.hostname==='jung123441.github.io')$('mv').classList.remove('hidden');
 /* 새 버전 확인: 서버의 화면이 바뀌었으면 첫 화면에서 바로 새로 엶 (통역 중에는 나갈 때) */
-const V='20261225-4';let stale='',chkAt=0;
+const V='20261225-5';let stale='',chkAt=0;
 function renew(){if(!stale||inWork()||sessionStorage.getItem('qapp-re')===stale)return;sessionStorage.setItem('qapp-re',stale);location.reload()}
 async function fresh(){if(Date.now()-chkAt<20e3)return renew();chkAt=Date.now();try{const v=(await (await fetch(location.pathname,{cache:'no-store'})).text()).match(/const V='([\w-]+)'/);if(v&&v[1]!==V){stale=v[1];renew()}}catch{}}
 fresh();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fresh()});
