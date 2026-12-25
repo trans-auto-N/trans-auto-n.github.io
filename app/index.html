@@ -175,7 +175,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const st={get(k,d){try{const v=localStorage.getItem('qapp-'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('qapp-'+k,JSON.stringify(v))}catch{}}};
 const rid=()=>Math.random().toString(36).slice(2,12);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let ls=st.get('ls',['vi','zh']).filter(L).slice(0,2),fs=st.get('fs2',24),size=st.get('size','m'),keep=st.get('keep',10); // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
+let ls=st.get('ls',['vi','zh']).filter(L).slice(0,2),fs=st.get('fs2',24),size=st.get('size','m'),keep=st.get('keep2',(k=>k===10?7:k)(st.get('keep',7))); // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
 if(!ls.length)ls=['vi'];
 
 /* ---------- 관리자 PC 연결 (있으면 PC 브라우저가 번역: 한도 없음) ---------- */
@@ -258,7 +258,7 @@ function setBg(el,w,h){
 /* 화면 크기: 번역 창 높이(%) 또는 자료만 크게 */
 const SZ={s:['번역 창 작게',28,36],m:['번역 창 보통',38,46],l:['번역 창 크게',52,60],full:['자료만 크게']};
 function setSize(){const z=SZ[size]||SZ.m,w=$('work');w.classList.toggle('full',size==='full'&&!w.classList.contains('nodoc'));if(z[1])w.style.setProperty('--cut',z[matchMedia('(orientation:portrait)').matches?2:1]+'%');draw()}
-function chips(){$('sz').innerHTML=Object.entries(SZ).map(([k,v])=>`<button type="button" data-sz="${k}" aria-pressed="${k===size}">${v[0]}</button>`).join('');$('kc').innerHTML=[10,20,30,0].map(n=>`<button type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');for(const e of document.querySelectorAll('[data-chips]'))e.innerHTML=LANGS.map(l=>`<button type="button" data-c="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')}
+function chips(){$('sz').innerHTML=Object.entries(SZ).map(([k,v])=>`<button type="button" data-sz="${k}" aria-pressed="${k===size}">${v[0]}</button>`).join('');$('kc').innerHTML=[7,10,20,30,0].map(n=>`<button type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');for(const e of document.querySelectorAll('[data-chips]'))e.innerHTML=LANGS.map(l=>`<button type="button" data-c="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')}
 
 /* ---------- 음성 인식 ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,AND=/Android/i.test(navigator.userAgent);
@@ -376,7 +376,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.c){const c=b.dataset.c;if(ls.includes(c)&&ls.length===1)return;ls=ls.includes(c)?ls.filter(x=>x!==c):[...ls,c].slice(-2);st.set('ls',ls);chips();return}
   if(b.dataset.add){$('pick').classList.remove('hidden');return}
   if(b.dataset.sz){size=b.dataset.sz;st.set('size',size);chips();setSize();return}
-  if(b.dataset.kp){keep=+b.dataset.kp;st.set('keep',keep);chips();draw();return}
+  if(b.dataset.kp){keep=+b.dataset.kp;st.set('keep2',keep);chips();draw();return}
   switch(b.id){
     case 'open':$('file').value='';$('file').click();break;
     case 'only':close_();enter(false);break;
@@ -397,7 +397,7 @@ if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('ios').class
 chips();drawLk();
 if(location.hostname==='jung123441.github.io')$('mv').classList.remove('hidden');
 /* 새 버전 확인: 서버의 화면이 바뀌었으면 첫 화면에서 바로 새로 엶 (통역 중에는 나갈 때) */
-const V='20261225-5';let stale='',chkAt=0;
+const V='20261225-6';let stale='',chkAt=0;
 function renew(){if(!stale||inWork()||sessionStorage.getItem('qapp-re')===stale)return;sessionStorage.setItem('qapp-re',stale);location.reload()}
 async function fresh(){if(Date.now()-chkAt<20e3)return renew();chkAt=Date.now();try{const v=(await (await fetch(location.pathname,{cache:'no-store'})).text()).match(/const V='([\w-]+)'/);if(v&&v[1]!==V){stale=v[1];renew()}}catch{}}
 fresh();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fresh()});
