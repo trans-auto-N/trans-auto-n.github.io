@@ -238,10 +238,10 @@ body:not(.w,.g,.sp) .home .qrbox{align-self:stretch;display:flex;flex-direction:
 .jl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .jl div{background:var(--sky);border-radius:18px;padding:9px 16px}
 .jl b{display:block;color:var(--navy);font-size:18px}.jl span{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
-.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .go button{display:flex;align-items:center;gap:16px;text-align:start;min-height:92px;padding:14px 22px;border-radius:26px;border:1px solid var(--navy);background:#ffffffd9;color:var(--navy)}
 .go button:hover{background:#fff}
-.go .main{grid-column:span 2;min-height:116px;background:var(--navy);color:#fff}.go .main:hover{background:var(--navy2)}
+.go .main{grid-column:1/-1;min-height:116px;background:var(--navy);color:#fff}.go .main:hover{background:var(--navy2)}
 .go svg{width:34px;height:34px}.go .main svg{width:44px;height:44px}
 .go b{display:block;font-size:20px;line-height:1.3}.go .main b{font-size:28px}
 .go small{font-size:14px;opacity:.85}.go .main small{font-size:16px}
@@ -298,6 +298,13 @@ body:not(.w,.g,.sp) :is(.btn,.pri,input:not([type=checkbox]),select){border-radi
 body:not(.w,.g,.sp) .speak .pri{border-radius:22px!important}
 body:not(.w,.g,.sp) #qr{border-radius:20px!important}
 body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
+
+/* 이해 확인 현황, 교육 전 점검, 명단 저장 */
+.ak{min-height:28px!important;height:28px;padding:0 12px!important;border-radius:14px!important;border:0!important;background:#fff!important;color:#152C7D!important;font-size:14px!important;font-weight:700;margin-inline-start:auto;cursor:pointer;white-space:nowrap}
+.spov .akw{justify-content:center}.go button,.hb button,.akh,.pc0 span{word-break:keep-all}.akw{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.akw span{border:1px solid #ffffff4d;border-radius:18px;padding:8px 16px;font-size:20px;font-weight:700}.akw small{font-size:14px;font-weight:500;margin-inline-start:6px;opacity:.85}
+.phd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.phd button{margin-inline-start:auto;min-height:40px;padding:0 16px;border:1px solid #152C7D;border-radius:20px;background:#fff;color:#152C7D;font-weight:700;font-size:15px;cursor:pointer}.phd span{font-size:14px;color:#595959}
+.akh{margin:12px 0 0!important;padding-top:10px;border-top:1px solid #BFC4CC;font-size:16px;color:#595959}.akh b{color:#152C7D}
+.pc0{display:grid;gap:8px}.pc0 div{display:grid;grid-template-columns:84px 76px minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid #BFC4CC;padding:7px 0;font-size:16px;color:#262626}.pc0 b{color:#152C7D}.pc0 i{font-style:normal;font-weight:700;color:#152C7D}.pc0 .bad i{color:#C0392B}.pc0 p{margin:0!important;font-weight:700;font-size:18px;color:#152C7D}
 </style>
 </head>
 <body>
@@ -327,16 +334,19 @@ body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
   </section>
   <div class="hmain">
     <section class="people">
-      <h3>접속 인원</h3>
+      <div class="phd"><h3>접속 인원</h3><span id="xlm" role="status"></span><button id="xl" type="button">명단 엑셀 저장</button></div>
       <div class="joined" id="joined" aria-live="polite"></div>
+      <p class="akh hidden" id="akh"></p>
     </section>
     <div class="go">
       <button id="spShow" type="button" class="main"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v6M15 4v6"/></svg><span><b>PPT + 번역 화면</b><small>위에 번역, 아래에 PPT. 근로자 질문은 알림으로 뜹니다</small></span></button>
       <button id="pShow" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M12 16v4M7 12h6"/></svg><span><b id="pTx">화면 실시간 번역</b><small>PPT 슬라이드의 글자를 번역해 화면에 띄웁니다</small></span></button>
       <button id="mShow" type="button" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>휴대폰 마이크</b><small>관리자 휴대폰을 무선 마이크로 씁니다</small></span></button>
+    <button id="pre0" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 13l2.500 2.500 4.500-5"/></svg><span><b>교육 전 점검</b><small>인터넷, 번역, 스피커, 마이크</small></span></button>
     </div>
     <p class="muted hidden" id="pSt" style="margin:0"></p>
     <p class="err" id="err" style="margin:0"></p>
+    <div id="pcBox" class="people pc0 hidden" style="flex:none;min-height:0" aria-live="polite"></div>
     <div id="mBox" class="mbox hidden">
         <div id="mqr"></div>
         <div>
@@ -447,6 +457,7 @@ body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
   </div>
   <span class="stx" id="spSt" role="status">연결 중…</span>
   <form id="spF" class="type hidden"><input id="spTx" autocomplete="off" placeholder="한국어로 쓰면 번역됩니다" aria-label="글자로 보내기"><button class="pri" type="submit">번역</button></form>
+  <div class="spov hidden" id="spAkP"><div class="sbox"><h2 id="spAkT">이해 확인</h2><div id="spAkL"></div><button class="pri" id="spAkX" type="button">닫기</button></div></div>
   <div class="spov hidden" id="spPick"><div class="sbox">
     <h2>설정</h2>
     <div class="sr"><b>번역할 언어</b><div class="chips" id="spChips"></div></div>
@@ -601,6 +612,68 @@ async function translate0(t,s,d){
   const r=await trG(t,s==='ko'?'ko':ls.mm,d==='ko'?'ko':ld.mm);engUsed[d]='Google';return r;
 }
 
+const LK=c=>L(c)?.ko||String(c||'');
+/* 이해 확인 현황: {ko,n,tot,wait:[[이름,언어]]} */
+const akName=(w,h)=>w.map(([n,l])=>h?`<span>${esc(n||'이름 없음')}<small>${esc(LK(l))}</small></span>`:`${esc(n||'이름 없음')}(${esc(LK(l))})`).join(h?'':', ');
+const akHome=a=>a&&a.tot?`<b>이해 ${a.n}/${a.tot}명</b> · ${a.wait.length?'아직: '+akName(a.wait):'모두 눌렀습니다'}`:'';
+const akPanel=a=>a&&a.tot?`<p style="font-size:20px">${esc(a.ko)}</p><h3>${a.wait.length?`아직 안 누른 사람 ${a.wait.length}명`:'모두 「이해했습니다」를 눌렀습니다'}</h3><div class="akw">${akName(a.wait,1)}</div>`:'<p>지금 확인을 받는 문장이 없습니다.</p>';
+/* 교육 전 점검 */
+const late=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(r,ms,v))]);
+async function micTest(ms,say,lv){ // 입력 크기와 주변 소음 비교 -> [정상인지, 설명]
+  let s,ac,gone=false;
+  try{
+    const g=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    g.then(x=>{if(gone)x.getTracks().forEach(t=>t.stop())},()=>{});
+    s=await late(g,20000,null);if(!s){gone=true;return [false,'마이크 허용을 기다리다 멈췄습니다. 허용을 누르고 다시 점검하세요.']}
+    ac=new AudioContext();await ac.resume();const an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(s).connect(an);
+    const d=new Float32Array(an.fftSize),v=[];let clip=0;const t0=performance.now(),name=s.getAudioTracks()[0].label||'기본 마이크';
+    say(`듣는 중: ${name}. 평소 목소리로 말해 보세요.`);
+    while(performance.now()-t0<ms){an.getFloatTimeDomainData(d);let e=0,p=0;for(const x of d){e+=x*x;p=Math.max(p,Math.abs(x))}const db=20*Math.log10(Math.sqrt(e/d.length)+1e-7);v.push(db);if(p>.98)clip++;if(lv)lv(Math.max(0,Math.min(100,(db+70)*1.6)));await new Promise(r=>setTimeout(r,50))}
+    v.sort((a,b)=>a-b);const lo=v[Math.floor(v.length*.1)],hi=v[Math.floor(v.length*.9)];
+    const bad=hi<-60?'소리가 거의 들어오지 않습니다. 마이크 연결과 음소거를 확인하세요.':clip>3?'소리가 너무 커서 깨집니다. 마이크를 조금 떼거나 입력 음량을 낮추세요.':hi<-42?'소리가 작습니다. 마이크를 입에서 한 뼘 안으로 두거나 Windows 입력 음량을 올리세요.':hi-lo<12?'주변 소음이 목소리만큼 큽니다. 마이크를 더 가까이 두세요.':'';
+    return [!bad,`${name}: ${bad||'좋습니다. 이대로 쓰시면 됩니다.'}`];
+  }catch(e){return [false,e.name==='NotFoundError'?'연결된 마이크가 없습니다.':'마이크를 열지 못했습니다. 허용을 누른 직후라면 다시 한 번 눌러 주세요.']}
+  finally{s&&s.getTracks().forEach(t=>t.stop());ac&&ac.close()}
+}
+const spkTest=()=>new Promise(r=>{ // 소리가 실제로 들렸는지는 사람이 확인
+  try{const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)),u=new SpeechSynthesisUtterance('스피커 점검입니다');if(v)u.voice=v;u.lang='ko-KR';u.onend=()=>r(true);u.onerror=()=>r(false);setTimeout(r,8000,false);speechSynthesis.cancel();speechSynthesis.speak(u)}catch{r(false)}});
+let pcRun=false;
+async function preCheck(el,net,tr,phoneMic,busy){
+  if(pcRun)return;pcRun=true;
+  const R=[['인터넷'],['번역'],['스피커'],['마이크']].map(([n])=>({n,s:'',x:'대기 중'}));let end='점검하는 중입니다.';
+  const show=()=>{el.innerHTML=`<p>${end}</p>`+R.map(r=>`<div class="${r.s==='문제'?'bad':''}"><b>${r.n}</b><i>${r.s||'…'}</i><span>${esc(r.x)}</span></div>`).join('')};
+  const put=(i,s,x)=>{R[i].s=s;R[i].x=x;show()};
+  const run=async(i,f)=>{put(i,'','확인하는 중');let v;try{v=await f()}catch{v=[false,'확인하지 못했습니다. 다시 점검하세요.']}put(i,v[0]?'정상':'문제',v[1])};
+  show();
+  await Promise.all([run(0,net),run(1,tr),(async()=>{
+    put(2,'','「스피커 점검입니다」를 재생하는 중');const k=await spkTest();
+    put(2,k?'소리 확인':'문제',k?'방금 「스피커 점검입니다」 소리가 들렸으면 정상입니다.':'소리를 내지 못했습니다. 스피커 연결과 음량을 확인하세요.');
+    const pm=phoneMic();await run(3,async()=>{if(busy())return [true,'지금 PC 마이크를 쓰고 있어 건너뛰었습니다.'];const [o,x]=await micTest(4000,t=>put(3,'',t));const p=phoneMic()||pm;return [o||p,(p?'휴대폰 마이크 연결됨. ':'휴대폰 마이크는 연결되지 않았습니다. ')+'PC 마이크 '+x]});
+  })()]);
+  const b=R.filter(r=>r.s==='문제').length;end=b?`확인할 것이 ${b}개 있습니다.`:'점검이 끝났습니다. 스피커 소리만 귀로 확인하세요.';pcRun=false;show();
+}
+
+/* 엑셀 파일 만들기: 압축 없는 zip 안에 xml 몇 개 */
+function xlsx(rows){ // rows: [[칸...], 서식, 높이]
+  const E=new TextEncoder(),T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xEDB88320:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^c>>>8;return ~c>>>0};
+  const X=v=>String(v).replace(/[\x00-\x1f\ufffe\uffff]/g,' ').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/',S=M+'spreadsheetml/2006/main',O=M+'officeDocument/2006/relationships',K='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const cell=(v,a,s)=>typeof v==='number'?`<c r="${a}" s="${s}"><v>${v}</v></c>`:`<c r="${a}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+  const F={'[Content_Types].xml':`${H}<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${K}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${K}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${K}styles+xml"/></Types>`,
+  '_rels/.rels':`${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+  'xl/workbook.xml':`${H}<workbook xmlns="${S}" xmlns:r="${O}"><sheets><sheet name="참석자 명단" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+  'xl/_rels/workbook.xml.rels':`${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/styles" Target="styles.xml"/></Relationships>`,
+  'xl/styles.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="16"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8ECF7"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf/><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs></styleSheet>',
+  'xl/worksheets/sheet1.xml':`${H}<worksheet xmlns="${S}"><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="28" customWidth="1"/><col min="3" max="4" width="16" customWidth="1"/></cols><sheetData>${rows.map(([v,s,h],r)=>`<row r="${r+1}" ht="${h||20}" customHeight="1">${v.map((x,c)=>cell(x,'ABCD'[c]+(r+1),s)).join('')}</row>`).join('')}</sheetData></worksheet>`};
+  const out=[],dir=[];let off=0;
+  const hd=(n,...f)=>{const b=new DataView(new ArrayBuffer(n));let o=0;for(const [v,z] of f){z===4?b.setUint32(o,v,true):b.setUint16(o,v,true);o+=z}return new Uint8Array(b.buffer)};
+  for(const [n,t] of Object.entries(F)){const N=E.encode(n),D=E.encode(t),c=crc(D),m=[[20,2],[0x800,2],[0,2],[0,2],[33,2],[c,4],[D.length,4],[D.length,4],[N.length,2],[0,2]];
+    out.push(hd(30,[0x04034b50,4],...m),N,D);dir.push(hd(46,[0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]),N);off+=30+N.length+D.length}
+  const z=dir.reduce((a,b)=>a+b.length,0),k=Object.keys(F).length;
+  return new Blob([...out,...dir,hd(22,[0x06054b50,4],[0,2],[0,2],[k,2],[k,2],[z,4],[off,4],[0,2])],{type:K+'sheet'});
+}
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+
 /* 음성 출력 */
 /* queue=true: 자동 읽기. 앞 문장을 끊지 않고 이어서 읽음 */
 const aq=[];let aBusy=false;const au=new Audio();
@@ -676,12 +749,13 @@ if(PANEL){
   const showing=i=>!keep||Date.now()-(i.at||0)<keep*1000;
   function say1(c,i){i=i||last[c];if(!i||!i.tr[c]){$('spSt').textContent='아직 읽을 말이 없습니다';return}i.at=Date.now();bc.postMessage({t:'spk',on:1});speak(i.tr[c],L(c).sr)}
   let spkWas=false;setInterval(()=>{const s=speaking();if(s||spkWas)bc.postMessage({t:'spk',on:s?1:0});spkWas=s;const v=items.filter(showing).map(i=>i.id).join();if(v!==vis){vis=v;draw()}},400);
+  let ak=null;const akDraw=()=>{const b=$('spAk'),v=ak&&ak.tot;if(b){b.classList.toggle('hidden',!v);b.textContent=v?`이해 ${ak.n}/${ak.tot}명`:''}$('spAkT').textContent=v?`이해 ${ak.n}/${ak.tot}명`:'이해 확인';$('spAkL').innerHTML=akPanel(ak)};
   const hi=first=>bc.postMessage({t:'hi',langs:ls,first});
   function boxes(){
     const n=Math.max(3,ls.length)+1;$('spLs').style.setProperty('--n',n>5?Math.ceil(n/2):n);
-    $('spLs').innerHTML='<section class="c"><h2><b>한국어</b></h2><div class="t" id="spKoT"></div></section>'+ls.map(c=>`<section class="c"><h2><b>${esc(L(c).n)}</b><small>${L(c).ko}</small><button class="sk" type="button" data-sk="${c}" title="마지막 말 듣기" aria-label="${L(c).ko} 마지막 말 듣기">${SPK}</button></h2><div class="t" data-sp="${c}" lang="${c}"></div></section>`).join('')+Array(Math.max(0,3-ls.length)).fill('<button class="c add" type="button" data-add="1">+ 언어 추가</button>').join('');
+    $('spLs').innerHTML='<section class="c"><h2><b>한국어</b><button class="ak hidden" id="spAk" type="button"></button></h2><div class="t" id="spKoT"></div></section>'+ls.map(c=>`<section class="c"><h2><b>${esc(L(c).n)}</b><small>${L(c).ko}</small><button class="sk" type="button" data-sk="${c}" title="마지막 말 듣기" aria-label="${L(c).ko} 마지막 말 듣기">${SPK}</button></h2><div class="t" data-sp="${c}" lang="${c}"></div></section>`).join('')+Array(Math.max(0,3-ls.length)).fill('<button class="c add" type="button" data-add="1">+ 언어 추가</button>').join('');
     document.documentElement.style.setProperty('--fs',fs+'px');
-    draw();
+    akDraw();draw();
   }
   function fill(el,rows,it){
     const end=el.scrollHeight-el.scrollTop-el.clientHeight<80; // 위로 올려 읽는 중이면 그대로 둠
@@ -695,7 +769,8 @@ if(PANEL){
   bc.onmessage=({data:m})=>{
     hostAt=Date.now();
     if(m.t==='pal'){paint(String(m.c||''));return}
-    if(m.t==='st'){gen=m.g;$('spSt').textContent=`근로자 ${m.n}명 · 폰 마이크 ${m.mic?'연결됨':'꺼짐'}`;if(m.items){const old=new Map(items.map(i=>[i.id,i.at]));items=m.items.map(i=>({...i,at:old.get(i.id)||0}));for(const i of items)for(const c in i.tr)if(i.tr[c])last[c]=i;draw()}}
+    if(m.t==='ak'){ak=m.a;akDraw();return}
+    if(m.t==='st'){if('ak' in m){ak=m.ak;akDraw()}gen=m.g;$('spSt').textContent=`근로자 ${m.n}명 · 폰 마이크 ${m.mic?'연결됨':'꺼짐'}`;if(m.items){const old=new Map(items.map(i=>[i.id,i.at]));items=m.items.map(i=>({...i,at:old.get(i.id)||0}));for(const i of items)for(const c in i.tr)if(i.tr[c])last[c]=i;draw()}}
     else if(m.t==='new'){gen=m.g;itKo='';items.push({id:m.id,ko:m.ko,d:m.d,tr:{},at:Date.now()});if(items.length>40)items.shift();draw()}
     else if(m.t==='tr'){const i=items.find(x=>x.id===m.id);if(i){i.tr[m.c]=m.v||'(번역 실패)';if(i.at)i.at=Date.now();if(m.v)last[m.c]=i;if(i===items[items.length-1])itv[m.c]='';draw(m.c)}}
     else if(m.t==='int'){itKo=m.ko;if(!m.ko)for(const c in itv)itv[c]='';draw()}
@@ -733,6 +808,8 @@ if(PANEL){
       case 'spTy':{const o=$('spF').classList.toggle('hidden');b.setAttribute('aria-expanded',!o);if(!o)$('spTx').focus();break}
       case 'spX':if(Date.now()-sureX>4000){sureX=Date.now();b.lastChild.textContent='한 번 더';setTimeout(()=>b.lastChild.textContent='닫기',4000);break}close();break;
       case 'spLang':big(1);chips();$('spErr').textContent='';$('spPick').classList.remove('hidden');break;
+      case 'spAk':big(1);akDraw();$('spAkP').classList.remove('hidden');break;
+      case 'spAkX':$('spAkP').classList.add('hidden');big(0);break;
       case 'spOk':if(!ls.length){$('spErr').textContent='언어를 하나 이상 고르세요.';break}st.set('spl',ls);$('spPick').classList.add('hidden');big(0);boxes();hi(1);break;
       case 'spDn':case 'spUp':fs=Math.min(60,Math.max(14,fs+(b.id==='spUp'?3:-3)));st.set('spfs3',fs);boxes();break;
     }
@@ -828,7 +905,7 @@ else if(!ROOM){
     if(m.t!=='hi')return;
     spAt=Date.now();spL=(m.langs||[]).filter(L);
     if(spL.some(c=>!on.includes(c))){on=LANGS.map(l=>l.c).filter(c=>spL.includes(c)||on.includes(c));st.set('on',on);drawChips()}
-    sp({t:'st',link:link(),g:gen,n:[...joined.values()].filter(v=>v.at>Date.now()-75e3).length,mic:Date.now()-mAt<75e3,items:m.first?hist.map(h=>({id:h.id,ko:h.ko,d:h.d,tr:{...h.tr}})):null});
+    sp({t:'st',ak:akSt(),link:link(),g:gen,n:[...joined.values()].filter(v=>v.at>Date.now()-75e3).length,mic:Date.now()-mAt<75e3,items:m.first?hist.map(h=>({id:h.id,ko:h.ko,d:h.d,tr:{...h.tr}})):null});
     if(m.first&&pal)sp({t:'pal',c:pal});
     if(m.first)for(const h of hist.slice(-5))for(const c of spL)if(!h.tr[c])translate(applyGl(h.ko),'ko',c).then(v=>{h.tr[c]=v;sp({t:'tr',id:h.id,c,v})},()=>{});
   };
@@ -871,12 +948,36 @@ else if(!ROOM){
   function drawChips(){
     $('chips').innerHTML=LANGS.map(l=>`<button class="chip" type="button" data-c="${l.c}" aria-pressed="${on.includes(l.c)}">${l.ko}</button>`).join('');
   }
+  let akM=null,akOld=''; // 마지막으로 이해 확인을 받는 문장
+  function akSt(){ // 지금 접속한 사람과 이미 누른 사람 기준, 10분 동안
+    if(!akM||Date.now()-akM.ts>6e5)return null;
+    const done=new Set(Object.values(acks[akM.id]||{}).flatMap(x=>[...x.keys()])),wait=[...joined].filter(([w,v])=>v.at>Date.now()-75e3&&!done.has(w)).map(([w,v])=>[v.n,v.l]);
+    return {ko:akM.ko,n:done.size,tot:done.size+wait.length,wait};
+  }
+  function akPush(){const a=akSt(),k=JSON.stringify(a);if(k===akOld)return;akOld=k;sp({t:'ak',a});const h=akHome(a);$('akh').innerHTML=h;$('akh').classList.toggle('hidden',!h)}
+  function attSave(){ // 가장 최근 교육 날짜의 참석자
+    const al=Object.values(att),d=al.reduce((m,a)=>(a.d||'')>m?a.d:m,''),v=al.filter(a=>(a.d||'')===d).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+    if(!v.length){$('xlm').textContent='아직 접속한 근로자가 없습니다.';return}
+    const u=URL.createObjectURL(xlsx([[['교육 참석자 명단'],1,28],[[`교육일자: ${d||'기록 없음'}   참석 인원: ${v.length}명`],0],[[],0],[['번호','이름','언어','접속 시각'],2],...v.map((a,i)=>[[i+1,a.n||'이름 없음',LK(a.l),a.t],3])])),a=document.createElement('a');
+    a.href=u;a.download=`참석자 명단_${d||today()}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);$('xlm').textContent=`${v.length}명 저장, 다운로드 폴더를 보세요.`;
+  }
+  const ckNet=async()=>{ // 전달 서버에 보낸 신호가 되돌아오는지
+    const id=rid(8),t0=performance.now();let un;const got=new Promise(r=>{un=sub(mt()+'/chk',m=>{if(m.id===id)r(true)})});
+    const iv=setInterval(()=>pub(mt()+'/chk',{t:'chk',id}).catch(()=>{}),700),ok=await late(got,12000,false);clearInterval(iv);if(un)un();
+    return ok?[true,`휴대폰과 주고받는 서버 연결됨 (${((performance.now()-t0)/1000).toFixed(1)}초)`]:[false,'휴대폰과 주고받는 서버에 연결되지 않습니다. 인터넷을 확인하세요.'];
+  };
+  const ckTr=async()=>{
+    if(!on.length)return [false,'번역할 언어를 하나 이상 켜 주세요.'];
+    const bad=[];await Promise.all(on.map(async c=>{const v=await late(translate0('안전모를 쓰세요.','ko',c).catch(()=>''),25000,'');if(!v)bad.push(LK(c))}));
+    return bad.length?[false,`번역되지 않는 언어: ${bad.join(', ')}. 처음이면 번역 파일을 받는 중일 수 있으니 1분 뒤 다시 점검하세요.`]:[true,`켜 둔 ${on.length}개 언어 모두 번역됨`];
+  };
   function drawJoined(){ // 75초 안에 신호를 보낸 근로자만 셈
     const lim=Date.now()-75e3,cnt={};
     const nm={};
     for(const [w,v] of joined)if(v.at>lim){cnt[v.l]=(cnt[v.l]||0)+1;(nm[v.l]??=[]).push(v.n||'이름 없음')}else joined.delete(w);
     const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),n=e.reduce((s,x)=>s+x[1],0);
     $('joined').innerHTML=`<p class="jc"><b>${n}</b>명</p>`+(n?`<div class="jl">${e.map(([c,k])=>`<div><b>${esc(L(c)?.ko||c)} ${k}명</b><span>${esc(nm[c].join(', '))}</span></div>`).join('')}</div>`:'<p class="muted">QR을 찍고 들어온 근로자가 언어별로 여기에 나옵니다.</p>');
+    akPush();
   }
   setInterval(()=>{drawJoined();if($('qn').textContent)drawQs()},15e3);
   if(st.get('prev',1)<2){st.set('pre',PRE0);st.set('prev',2)} // 문장 기본값 갱신(1회)
@@ -920,8 +1021,8 @@ else if(!ROOM){
     hist=[];
     unsub=sub(topic()+'/q',m=>{
       if(m.t==='bye'){joined.delete(m.w);drawJoined()}
-      else if(m.t==='hi'&&L(m.l)){joined.set(m.w,{l:m.l,at:Date.now(),n:String(m.n||'').slice(0,20)});if(m.n){att[m.w]={n:String(m.n).slice(0,20),l:m.l,t:att[m.w]?.t||now()};st.set('att',att)}drawJoined();if(!on.includes(m.l)){on=LANGS.map(l=>l.c).filter(c=>c===m.l||on.includes(c));st.set('on',on);drawChips()}}
-      else if(m.t==='ack'){((acks[m.id]??={})[m.l]??=new Map()).set(m.w,String(m.n||'').slice(0,20));drawLog()}
+      else if(m.t==='hi'&&L(m.l)){joined.set(m.w,{l:m.l,at:Date.now(),n:String(m.n||'').slice(0,20)});{const k=m.w+'|'+today(),o=att[k],n=String(m.n||'').slice(0,20);if(!o||n&&o.n!==n){att[k]={n:n||o?.n||'',l:m.l,d:today(),t:o?.t||now()};st.set('att',att)}}drawJoined();if(!on.includes(m.l)){on=LANGS.map(l=>l.c).filter(c=>c===m.l||on.includes(c));st.set('on',on);drawChips()}}
+      else if(m.t==='ack'){((acks[m.id]??={})[m.l]??=new Map()).set(m.w,String(m.n||'').slice(0,20));drawLog();akPush()}
       else if(m.t==='ask')onAsk(m);
     });
     pub(topic()+'/say',{t:'start',ts:Date.now()}).catch(()=>{});
@@ -960,6 +1061,7 @@ else if(!ROOM){
     cur=me;drawCur();gen++;for(const c in lv)lv[c]='';sp({t:'new',id,ko:text,d,g:gen});
     if($('src').value.trim()===text)$('src').value='';
     log.push({id,t:now(),ko:text,d,ack});if(log.length>500)log=log.slice(-500);st.set('log',log);drawLog();
+    if(ack){akM={id,ts,ko:text};akPush()}
     let sentFail=false;
     await Promise.all(on.map(async c=>{
       let v='';
@@ -1019,6 +1121,8 @@ else if(!ROOM){
         if(!o){err('번역 창이 막혔습니다. 주소창 오른쪽 아이콘에서 이 사이트의 팝업을 「항상 허용」한 뒤 다시 누르세요.');break}
         location.href='tbmtr://'+room+'/'+mkey; // PPT를 띠 아래에 맞춰 주는 PC 프로그램
         break}
+      case 'xl':attSave();break;
+      case 'pre0':{const p=$('pcBox');if(!p.classList.contains('hidden')&&!pcRun){p.classList.add('hidden');b.setAttribute('aria-expanded',false);break}p.classList.remove('hidden');b.setAttribute('aria-expanded',true);preCheck(p,ckNet,ckTr,()=>Date.now()-mAt<75e3,()=>recOn);break}
       case 'mShow':{const open=$('mBox').classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);if(open){mQR();mDraw()}break}
       case 'mReset':
         if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 예전 마이크 QR이 끊깁니다';setTimeout(()=>{delete b.dataset.sure;b.textContent='마이크 QR 바꾸기'},4000);break}
@@ -1029,7 +1133,7 @@ else if(!ROOM){
       case 'preReset':preTxt=PRE0;st.set('pre',preTxt);drawPresets();mOut({t:'pre',pre:preTxt});break;
       case 'copyLog':{
         const al=Object.values(att);
-        const t=(al.length?`[참석자 ${al.length}명]\n`+al.map(a=>`${a.n} (${L(a.l)?.ko||a.l}, ${a.t} 접속)`).join('\n')+'\n\n[보낸 말]\n':'')+log.map(e=>`[${e.t}] ${e.ko}${e.d&&e.d.length?' (위험: '+e.d.join(', ')+')':''}${ackTx(e.id)}`).join('\n')+(qs.length?'\n\n[근로자 질문]\n'+qs.map(q=>`[${q.t}] ${L(q.l)?.ko||q.l}${q.n?' '+q.n:''}: ${q.ko}${q.o?' / 원문: '+q.o:''}`).join('\n'):'');
+        const t=(al.length?`[참석자 ${al.length}명]\n`+al.map(a=>`${a.n||'이름 없음'} (${LK(a.l)}, ${a.d?a.d+' ':''}${a.t} 접속)`).join('\n')+'\n\n[보낸 말]\n':'')+log.map(e=>`[${e.t}] ${e.ko}${e.d&&e.d.length?' (위험: '+e.d.join(', ')+')':''}${ackTx(e.id)}`).join('\n')+(qs.length?'\n\n[근로자 질문]\n'+qs.map(q=>`[${q.t}] ${L(q.l)?.ko||q.l}${q.n?' '+q.n:''}: ${q.ko}${q.o?' / 원문: '+q.o:''}`).join('\n'):'');
         navigator.clipboard.writeText(t).then(()=>$('copied').textContent='복사했습니다',()=>$('copied').textContent='복사 실패');break}
       case 'clearLog':
         if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 지웁니다';break}
