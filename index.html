@@ -661,7 +661,7 @@ if(PANEL){
   const bc=new BroadcastChannel('qtr-split');
   let ls=st.get('spl',['vi','zh','uz']).filter(L),fs=st.get('spfs3',26),hostAt=0,rec=null,recOn=false,gen=0;
   let items=[];const itv={};let itKo='';
-  let keep=st.get('spkeep',10),vis='';const last={}; // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
+  let keep=st.get('spkeep2',(k=>k===10?7:k)(st.get('spkeep',7))),vis='';const last={}; // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
 /* 흐린 바탕: PC 프로그램이 보낸 슬라이드 색(12x5칸)을 어둡게 눌러 깔아 흰 글자가 항상 읽히게 함 */
   let palOld='';
   function paint(hex){
@@ -705,7 +705,7 @@ if(PANEL){
   addEventListener('pagehide',()=>bc.postMessage({t:'bye'}));
   document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sk]');if(b)sk(b)}); // 화면이 계속 새로 그려져 누르는 순간 처리
   const sk=b=>{const [c,id]=b.dataset.sk.split('|');say1(c,id&&items.find(i=>i.id===id))};
-  const chips=()=>{$('spKeep').innerHTML=[10,20,30,0].map(n=>`<button class="chip" type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');$('spChips').innerHTML=LANGS.map(l=>`<button class="chip" type="button" data-sc="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')};
+  const chips=()=>{$('spKeep').innerHTML=[7,10,20,30,0].map(n=>`<button class="chip" type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');$('spChips').innerHTML=LANGS.map(l=>`<button class="chip" type="button" data-sc="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko}</button>`).join('')};
   let sureX=0;const big=v=>{document.title='실시간 번역 창'+(v?' 설정':'')}; // PC 프로그램이 제목을 보고 창을 키움
   $('spF').addEventListener('submit',e=>{e.preventDefault();const x=$('spTx').value.trim();if(x)bc.postMessage({t:'say',x});$('spTx').value=''});
   function mic(){
@@ -722,7 +722,7 @@ if(PANEL){
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.sk){if(!e.detail)sk(b);return}
     if(b.dataset.add){$('spLang').click();return}
-    if(b.dataset.kp){keep=+b.dataset.kp;st.set('spkeep',keep);chips();draw();return}
+    if(b.dataset.kp){keep=+b.dataset.kp;st.set('spkeep2',keep);chips();draw();return}
     if(b.dataset.sc){
       const c=b.dataset.sc;ls=ls.includes(c)?ls.filter(x=>x!==c):LANGS.map(l=>l.c).filter(x=>x===c||ls.includes(x));chips();
       // 내려받아야 하는 언어는 누를 때 받아 둠 (브라우저가 클릭할 때만 허용)
