@@ -622,6 +622,7 @@ const late=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(r,ms,v))]);
 async function micTest(ms,say,lv){ // 입력 크기와 주변 소음 비교 -> [정상인지, 설명]
   let s,ac,gone=false;
   try{
+    say('마이크 사용을 묻는 창이 뜨면 「허용」을 누르세요.');
     const g=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     g.then(x=>{if(gone)x.getTracks().forEach(t=>t.stop())},()=>{});
     s=await late(g,20000,null);if(!s){gone=true;return [false,'마이크 허용을 기다리다 멈췄습니다. 허용을 누르고 다시 점검하세요.']}
