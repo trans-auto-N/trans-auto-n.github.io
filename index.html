@@ -46,7 +46,6 @@ svg.i{width:24px;height:24px;flex:none}
 .card{background:var(--sky);border-radius:8px;padding:16px}
 
 /* PC 관리자 화면 */
-.top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}
 .qrbox{background:var(--navy);color:#fff;border-radius:8px;padding:18px 16px;text-align:center}
 .qrbox .muted{color:#d6dcf0}
 .qrbox .btn{background:transparent;color:#fff;border-color:#ffffff66}
@@ -54,12 +53,8 @@ svg.i{width:24px;height:24px;flex:none}
 .qrt{font-weight:700;font-size:16px;margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .qrt .st{font-size:12px;font-weight:500;color:#d6dcf0;display:flex;align-items:center;gap:5px}
 #qr{background:#fff;padding:12px;border-radius:8px;display:inline-block}
-#qr img,#qr canvas{display:block;width:220px!important;height:220px!important}
+#qr img,#qr canvas{display:block;width:min(420px,30vw,48vh)!important;height:auto!important}
 .url{font-size:12px;word-break:break-all;color:#c9d1ec;margin:8px 0}
-.joined{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
-.joined span{background:#fff;color:var(--navy);border-radius:14px;padding:2px 10px;font-size:14px;font-weight:700}
-.jn{width:100%;margin:4px 0 0;font-size:13px;color:#d6dcf0;line-height:1.4}
-.joined span.muted{background:none;color:#d6dcf0;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
@@ -102,24 +97,18 @@ time{color:var(--sub);font-size:13px;margin-inline-end:6px}
 .gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:6px;margin-bottom:6px}
 .gl input{font-size:15px;padding:8px 10px}
 .glbox{max-height:420px;overflow:auto;padding-right:4px}
-.mbtn{margin-inline-start:auto;display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;border-color:var(--navy)}
-.mbtn[aria-expanded=true],.mbtn.on{background:var(--navy);color:#fff}
 .mbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--sky);border-radius:8px;padding:14px;margin:6px 0 10px}
 #mqr{background:#fff;padding:8px;border-radius:6px;line-height:0}
 .mst{margin:0;font-weight:800;color:var(--red);font-size:16px}
 .mst.on{color:var(--ok)}
 @media(max-width:560px){.mbox{grid-template-columns:1fr;justify-items:center}}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
-.side{position:sticky;top:12px;background:var(--sky);border-radius:8px;padding:14px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
-.side .qs{max-height:none;flex:1;overflow:auto}
 .qn{background:var(--red);color:#fff;border-radius:12px;padding:0 9px;font-size:13px;line-height:22px}
 .qn:empty{display:none}
 .qs div.new{animation:fl 2.5s}
 @keyframes fl{0%,40%{background:#ffe9a8}}
 @media(prefers-reduced-motion:reduce){.qs div.new{animation:none}}
-@media(max-width:1200px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none;order:-1}.side .qs{max-height:260px}.lmain{display:contents}.top{order:-2}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
-@media(max-width:760px){.top{grid-template-columns:1fr}.speak{grid-template-columns:1fr}.mic{width:100%;grid-auto-flow:column;min-height:56px}}
+@media(max-width:760px){.speak{grid-template-columns:1fr}.mic{width:100%;grid-auto-flow:column;min-height:56px}}
 
 /* 휴대폰 화면 공통 (근로자·관리자 마이크) */
 .w main,.g main{max-width:640px;padding-top:14px}
@@ -236,10 +225,38 @@ body:is(.w,.g) :is(.m,.langs button,.gst,.log,.qs,.mic,.pri,.btn,textarea,input:
 /* PC 관리자 화면 */
 body:not(.w,.g,.sp){background:linear-gradient(160deg,#dfe7f7,#f4f6fb 45%,#e3e9f5) fixed}
 body:not(.w,.g,.sp) header{background:#ffffffb3;border-bottom:1px solid #ffffff;box-shadow:0 1px 12px #152c7d1a}
-body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg){background:#ffffffb8;box-shadow:0 1px 10px #152c7d14}
-body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg,.qrbox,.qs,.log,.mic,.pri,.btn,textarea,input:not([type=checkbox]),.pg button,.warn){border-radius:14px}
+body:not(.w,.g,.sp) :is(.card,.people,.fold,.mbox,.lg){background:#ffffffb8;box-shadow:0 1px 10px #152c7d14}
+body:not(.w,.g,.sp) :is(.card,.people,.fold,.mbox,.lg,.qrbox,.qs,.log,.mic,.pri,.btn,textarea,input:not([type=checkbox]),.pg button,.warn){border-radius:14px}
 body:not(.w,.g,.sp) .qrbox{align-self:start}
 body:not(.w,.g,.sp) .cur{border-top:1px solid var(--line)}
+
+/* 첫 화면: QR, 접속 인원, 시작 버튼. 나머지는 접어 둠 */
+.home{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:20px}
+body:not(.w,.g,.sp) .home .qrbox{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 34px}
+.home .qrt{font-size:22px;margin:0}.home .qrbox .muted{font-size:16px}
+.hmain{display:flex;flex-direction:column;gap:14px}
+.people{flex:1;padding:20px 24px;min-height:220px}
+.jc{margin:0 0 10px;font-size:26px;font-weight:700;color:var(--navy);line-height:1}.jc b{font-size:72px;font-weight:800;margin-inline-end:4px}
+.jl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.jl div{background:var(--sky);border-radius:18px;padding:9px 16px}
+.jl b{display:block;color:var(--navy);font-size:18px}.jl span{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.go button{display:flex;align-items:center;gap:16px;text-align:start;min-height:92px;padding:14px 22px;border-radius:26px;border:1px solid var(--navy);background:#ffffffd9;color:var(--navy)}
+.go button:hover{background:#fff}
+.go .main{grid-column:span 2;min-height:116px;background:var(--navy);color:#fff}.go .main:hover{background:var(--navy2)}
+.go svg{width:34px;height:34px}.go .main svg{width:44px;height:44px}
+.go b{display:block;font-size:20px;line-height:1.3}.go .main b{font-size:28px}
+.go small{font-size:14px;opacity:.85}.go .main small{font-size:16px}
+.go #pShow.on b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#27AE60;margin-inline-end:8px;vertical-align:middle}
+.go [aria-expanded=true]{background:#fff;box-shadow:0 0 0 2px var(--navy)}
+.hmain .err:empty{display:none}
+.fold{margin-top:10px;padding:0 22px}
+.fold summary{cursor:pointer;color:var(--navy);font-weight:700;font-size:17px;min-height:54px;display:flex;align-items:center;gap:10px;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold[open]{padding-bottom:20px}.fold[open] summary::after{transform:rotate(225deg)}
+.fold .two{margin-top:0}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}#qr img,#qr canvas{width:min(70vw,320px)!important}.go{grid-template-columns:minmax(0,1fr)}.go .main{grid-column:auto}}
 
 /* 둥근 유리 카드 */
 #bg::after{border-bottom:0}
@@ -270,7 +287,7 @@ body:is(.w,.g) header{border-bottom:0}
 body:is(.w,.g) h3::before{width:8px;height:8px;border-radius:50%!important}
 .w .askbar,.g .gsend{border:1px solid #ffffff2b;border-radius:99px!important;margin-inline:0!important;padding:7px!important;bottom:10px!important;box-shadow:0 6px 20px #0a102866}
 .w .askbar input,.g .gsend input{border-color:transparent;background:none!important}
-body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg,.qrbox){border-radius:26px!important}
+body:not(.w,.g,.sp) :is(.card,.people,.fold,.mbox,.lg,.qrbox){border-radius:26px!important}
 body:not(.w,.g,.sp) :is(.qs,.log,textarea,.pg button,.mic,.warn){border-radius:20px!important}
 body:not(.w,.g,.sp) :is(.btn,.pri,input:not([type=checkbox]),select){border-radius:99px!important}
 body:not(.w,.g,.sp) .speak .pri{border-radius:22px!important}
@@ -292,45 +309,30 @@ body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
 
 <!-- ===== 관리자 화면 ===== -->
 <main id="host" class="hidden">
- <div class="layout">
- <div class="lmain">
-  <div class="top">
-    <div class="qrbox">
-      <p class="qrt" id="qrt">근로자 접속 QR</p>
-      <div id="qr"></div>
-      <p class="url hidden" id="url"></p>
-      <div class="muted">휴대폰 카메라로 QR을 찍으면 접속됩니다</div>
-      <div class="joined" id="joined"></div>
-      <div class="bar" style="justify-content:center">
-        <button class="btn" id="newRoom" type="button">새 방 만들기</button>
-        <button class="btn" id="copyUrl" type="button">주소 복사</button>
-      </div>
+ <div class="home">
+  <section class="qrbox">
+    <p class="qrt" id="qrt">근로자 접속 QR</p>
+    <div id="qr"></div>
+    <p class="url hidden" id="url"></p>
+    <div class="muted">휴대폰 카메라로 QR을 찍으면 접속됩니다</div>
+    <div class="bar" style="justify-content:center">
+      <button class="btn" id="newRoom" type="button">새 방 만들기</button>
+      <button class="btn" id="copyUrl" type="button">주소 복사</button>
     </div>
-    <div>
-      <div class="chips" id="chips" aria-label="번역할 언어"></div>
-      <div class="speak">
-        <button class="mic hidden" id="mic" type="button" aria-label="말하기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-          <span id="micTx">말하기</span>
-        </button>
-        <div>
-          <textarea id="src" placeholder="한국어로 입력하세요 (Ctrl+Enter 전송). 말로 하려면 오른쪽 아래 마이크(관리자 폰)"></textarea>
-          <p class="live" id="live"></p>
-        </div>
-        <button class="pri" id="send" type="button">전송</button>
-      </div>
-      <div class="opts">
-        <label class="hidden"><input type="checkbox" id="auto" checked> 말이 끝나면 바로 전송</label>
-        <label><input type="checkbox" id="askAck"> 이해 확인 받기</label>
-        <label>글자 크기
-          <select id="fs"><option value="20px">작게</option><option value="26px" selected>보통</option><option value="34px">크게</option><option value="44px">아주 크게</option></select>
-        </label>
-        <button class="btn mbtn" id="spShow" type="button" title="화면 맨 위에 번역, 그 아래에 PPT를 띄웁니다"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v6M15 4v6"/></svg>PPT + 번역 화면</button>
-        <button class="btn mbtn" style="margin-inline-start:0" id="pShow" type="button" title="PowerPoint 슬라이드 쇼 글자를 접속한 근로자 언어로 빔 화면 아래에 자막으로 띄웁니다"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M12 16v4M7 12h6"/></svg><span id="pTx">화면 실시간 번역</span></button>
-        <button class="btn mbtn" id="mShow" style="margin-inline-start:0" type="button" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>마이크</button>
-      </div>
-      <p class="muted hidden" id="pSt" style="margin:0 0 6px;text-align:end"></p>
-      <div id="mBox" class="mbox hidden">
+  </section>
+  <div class="hmain">
+    <section class="people">
+      <h3>접속 인원</h3>
+      <div class="joined" id="joined" aria-live="polite"></div>
+    </section>
+    <div class="go">
+      <button id="spShow" type="button" class="main"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v6M15 4v6"/></svg><span><b>PPT + 번역 화면</b><small>위에 번역, 아래에 PPT. 근로자 질문은 알림으로 뜹니다</small></span></button>
+      <button id="pShow" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M12 16v4M7 12h6"/></svg><span><b id="pTx">화면 실시간 번역</b><small>PPT 슬라이드의 글자를 번역해 화면에 띄웁니다</small></span></button>
+      <button id="mShow" type="button" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>휴대폰 마이크</b><small>관리자 휴대폰을 무선 마이크로 씁니다</small></span></button>
+    </div>
+    <p class="muted hidden" id="pSt" style="margin:0"></p>
+    <p class="err" id="err" style="margin:0"></p>
+    <div id="mBox" class="mbox hidden">
         <div id="mqr"></div>
         <div>
           <p class="mst" id="mSt">관리자 폰: 연결 안 됨</p>
@@ -338,26 +340,53 @@ body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
           <div class="bar"><button class="btn" id="mReset" type="button">마이크 QR 바꾸기</button></div>
         </div>
       </div>
-      <div class="pre" id="presets"></div>
-      <p class="err" id="err"></p>
-    </div>
   </div>
+ </div>
 
+ <details class="fold" id="fQs">
+  <summary>근로자 질문 <span class="qn" id="qn"></span></summary>
+  <div class="qs" id="qs"><div class="muted">근로자가 보낸 질문이 한국어로 표시됩니다.</div></div>
+ </details>
+ <details class="fold" id="fSay">
+  <summary>글로 보내기, 자주 쓰는 문장</summary>
+  <div class="chips" id="chips" aria-label="번역할 언어"></div>
+  <div class="speak">
+        <button class="mic hidden" id="mic" type="button" aria-label="말하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="micTx">말하기</span>
+        </button>
+        <div>
+          <textarea id="src" placeholder="한국어로 입력하세요 (Ctrl+Enter 전송). 말로 하려면 위의 휴대폰 마이크를 쓰세요"></textarea>
+          <p class="live" id="live"></p>
+        </div>
+        <button class="pri" id="send" type="button">전송</button>
+      </div>
+  <div class="opts">
+    <label class="hidden"><input type="checkbox" id="auto" checked> 말이 끝나면 바로 전송</label>
+    <label><input type="checkbox" id="askAck"> 이해 확인 받기</label>
+    <label>글자 크기
+      <select id="fs"><option value="20px">작게</option><option value="26px" selected>보통</option><option value="34px">크게</option><option value="44px">아주 크게</option></select>
+    </label>
+  </div>
   <div class="cur" id="cur">
     <div class="ko" id="curKo">아직 보낸 말이 없습니다.</div>
     <div class="warn hidden" id="warn"></div>
     <div class="muted" id="curMeta"></div>
     <div class="grid" id="grid"></div>
   </div>
-
-  <div class="two">
+  <div class="pre" id="presets"></div>
+ </details>
+ <details class="fold">
+  <summary>보낸 내용과 이해 확인</summary>
+<div class="two">
     <div>
-      <h3>보낸 내용과 이해 확인</h3>
       <div class="log" id="log"><div class="muted">보낸 말이 시간순으로 쌓입니다.</div></div>
       <div class="bar"><button class="btn" id="copyLog" type="button">기록 복사</button><button class="btn" id="clearLog" type="button">기록 지우기</button><span class="muted" id="copied"></span></div>
     </div>
   </div>
-
+ </details>
+ <details class="fold">
+  <summary>용어집, 설정</summary>
   <div class="two">
     <div>
       <h3>현장 용어집</h3>
@@ -374,12 +403,7 @@ body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
       <div class="bar"><button class="btn" id="preReset" type="button">문장 기본값으로</button></div>
     </div>
   </div>
- </div>
- <aside class="side">
-  <h3>근로자 질문 <span class="qn" id="qn"></span></h3>
-  <div class="qs" id="qs"><div class="muted">근로자가 보낸 질문이 한국어로 표시됩니다.</div></div>
- </aside>
- </div>
+ </details>
 </main>
 
 <!-- ===== 관리자 폰(무선 마이크) 화면 ===== -->
@@ -858,8 +882,8 @@ else if(!ROOM){
     const lim=Date.now()-75e3,cnt={};
     const nm={};
     for(const [w,v] of joined)if(v.at>lim){cnt[v.l]=(cnt[v.l]||0)+1;(nm[v.l]??=[]).push(v.n||'이름 없음')}else joined.delete(w);
-    const e=Object.entries(cnt);
-    $('joined').innerHTML=e.length?'<span class="muted" style="border:0">지금 접속</span>'+e.map(([c,n])=>`<span title="${esc(nm[c].join(', '))}">${esc(L(c)?.ko||c)} ${n}명</span>`).join('')+`<p class="jn">${esc(Object.values(nm).flat().join(', '))}</p>`:'<span class="muted" style="border:0">지금 접속한 근로자가 없습니다</span>';
+    const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),n=e.reduce((s,x)=>s+x[1],0);
+    $('joined').innerHTML=`<p class="jc"><b>${n}</b>명</p>`+(n?`<div class="jl">${e.map(([c,k])=>`<div><b>${esc(L(c)?.ko||c)} ${k}명</b><span>${esc(nm[c].join(', '))}</span></div>`).join('')}</div>`:'<p class="muted">QR을 찍고 들어온 근로자가 언어별로 여기에 나옵니다.</p>');
   }
   setInterval(()=>{drawJoined();if($('qn').textContent)drawQs()},15e3);
   if(st.get('prev',1)<2){st.set('pre',PRE0);st.set('prev',2)} // 문장 기본값 갱신(1회)
@@ -917,7 +941,7 @@ else if(!ROOM){
     if(m.q&&QKO[m.q])ko=QKO[m.q];
     else{o=String(m.x||'').slice(0,400);try{ko=await translate(o,m.l,'ko')}catch{ko='(번역 실패) '+o}}
     const q={id:m.id,t:now(),at:Date.now(),l:m.l,n:String(m.n||'').slice(0,20),ko,o,u:m.q==='sick'};qsNewId=m.id;
-    qs.push(q);mOut({t:'q',q});
+    qs.push(q);mOut({t:'q',q});pOut({t:'q',q:{...q,lang:L(q.l)?.ko||'',ok:m.q==='ok'}}); // 휴대폰, PC 알림
     if(qs.length>300)qs=qs.slice(-300);
     st.set('qs',qs);drawQs();setTimeout(()=>{qsNewId=null},3000);
   }
