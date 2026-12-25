@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다국어 실시간 통역 · 남양주 센트럴 N49</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 두산건설 양식 색: 네이비 152C7D / 연파랑 E8ECF7 / 연회색 F3F4F6 / 테두리 BFC4CC */
+:root{color-scheme:light;--bg:#fff;--ink:#262626;--sub:#595959;--navy:#152C7D;--navy2:#0f2160;--sky:#E8ECF7;--gray:#F3F4F6;--line:#BFC4CC;--red:#C0392B;--redbg:#FBEDEB;--ok:#1E8449;--blue:#152C7D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 "Noto Sans KR","Malgun Gothic","Leelawadee UI","Khmer UI","Nirmala UI","Myanmar Text",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+
+/* 머리: 양식 갑지처럼 흰 바탕, 오른쪽 위 두산건설, 아래 네이비 선 */
+header{padding:14px max(16px,3vw) 10px;border-bottom:2px solid var(--navy);display:flex;align-items:flex-end;gap:10px 20px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:2px}
+.site{font-size:14px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+h1{font-size:clamp(22px,2.8vw,30px);margin:0;font-weight:800;line-height:1.1;color:var(--navy)}
+.hr{margin-inline-start:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ds{height:22px;width:auto;display:block}
+header .st{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#aaa;display:inline-block}
+.dot.on{background:#27AE60}.dot.bad{background:var(--red)}
+main{width:100%;max-width:1880px;margin:0 auto;padding:18px max(16px,3vw) 32px;flex:1}
+footer{display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw) calc(12px + env(safe-area-inset-bottom,0px));color:var(--sub);font-size:13px}
+footer img{height:26px;width:auto}
+
+textarea,input,select{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:84px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font-size:15px}
+.btn:hover{background:var(--gray)}
+.pri{border:0;background:var(--navy);color:#fff;border-radius:8px;min-height:48px;padding:0 24px;font-weight:700;font-size:18px}
+.pri:hover{background:var(--navy2)}
+.muted{color:var(--sub);font-size:14px}
+.err{color:var(--red);font-size:15px;min-height:1.2em;margin:6px 0}
+/* 소제목 라벨: 네이비 작은 사각형 + 굵은 네이비 글자 */
+h3{font-size:17px;margin:0 0 10px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:6px;height:16px;background:var(--navy);display:inline-block}
+.hidden{display:none!important}
+svg.i{width:24px;height:24px;flex:none}
+.card{background:var(--sky);border-radius:8px;padding:16px}
+
+/* PC 관리자 화면 */
+.top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}
+.qrbox{background:var(--navy);color:#fff;border-radius:8px;padding:18px 16px;text-align:center}
+.qrbox .muted{color:#d6dcf0}
+.qrbox .btn{background:transparent;color:#fff;border-color:#ffffff66}
+.qrbox .btn:hover{background:#ffffff1a}
+.qrt{font-weight:700;font-size:16px;margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.qrt .st{font-size:12px;font-weight:500;color:#d6dcf0;display:flex;align-items:center;gap:5px}
+#qr{background:#fff;padding:12px;border-radius:8px;display:inline-block}
+#qr img,#qr canvas{display:block;width:220px!important;height:220px!important}
+.url{font-size:12px;word-break:break-all;color:#c9d1ec;margin:8px 0}
+.joined{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.joined span{background:#fff;color:var(--navy);border-radius:14px;padding:2px 10px;font-size:14px;font-weight:700}
+.jn{width:100%;margin:4px 0 0;font-size:13px;color:#d6dcf0;line-height:1.4}
+.joined span.muted{background:none;color:#d6dcf0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.speak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.mic{width:88px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;padding:8px}
+.mic svg{width:32px;height:32px}
+.mic.on{background:var(--red)}
+.live{color:var(--sub);min-height:1.4em;margin:4px 0 0;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:8px 0 4px;font-size:15px;color:var(--sub)}
+.opts label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
+.opts select{width:auto;font-size:15px;padding:6px 8px}
+/* 자주 쓰는 문장: 묶음별 버튼 격자 (가로 스크롤 없음) */
+.pre{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pg h4{margin:0 0 6px;font-size:13px;color:var(--navy);font-weight:700}
+.pg div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:800px){.pg div{grid-template-columns:repeat(2,minmax(0,1fr))}.pg div button:last-child:nth-child(odd){grid-column:span 2}}
+.pg button{height:100%;min-height:58px;display:flex;align-items:center;text-align:start;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:15px;line-height:1.35;min-height:48px}
+.pg button:hover{background:var(--sky);border-color:var(--navy)}
+.pg button:active{background:var(--navy);color:#fff}
+.cur{border-top:2px solid var(--navy);margin-top:20px;padding-top:14px}
+.cur .ko{font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.3;color:var(--navy)}
+.warn{background:var(--red);color:#fff;font-weight:800;font-size:clamp(17px,2vw,22px);padding:8px 14px;border-radius:8px;margin:10px 0 0;display:flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;margin-top:12px}
+.lg{background:var(--sky);border-radius:8px;padding:12px 14px;border:2px solid transparent;display:flex;flex-direction:column;gap:6px}
+.lg.d{border-color:var(--red)}
+.lg h4{margin:0;font-size:14px;color:var(--navy);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lg h4 small{color:var(--sub);font-weight:500}
+.lg p{margin:0;font-size:var(--fs,26px);line-height:1.35;font-weight:700;overflow-wrap:anywhere;color:#1a1a1a}
+.lg .bk{font-size:14px;font-weight:500;color:var(--sub);border-top:1px dashed var(--line);padding-top:4px}
+.lg .bk button{border:0;background:none;color:var(--navy);padding:0;font-size:14px;min-height:0;text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:28px}
+.qs div,.log div{padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.qs,.log{background:#fff;border:1px solid var(--line);border-radius:8px;max-height:340px;overflow:auto}
+.qs div:nth-child(even),.log div:nth-child(even){background:var(--gray)}
+.qs b{font-size:19px;display:block;color:var(--navy)}
+.qs .u{background:var(--redbg)!important}
+.qs .u b{color:var(--red)}
+time{color:var(--sub);font-size:13px;margin-inline-end:6px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:6px;margin-bottom:6px}
+.gl input{font-size:15px;padding:8px 10px}
+.glbox{max-height:420px;overflow:auto;padding-right:4px}
+.mbtn{margin-inline-start:auto;display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;border-color:var(--navy)}
+.mbtn[aria-expanded=true],.mbtn.on{background:var(--navy);color:#fff}
+.mbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--sky);border-radius:8px;padding:14px;margin:6px 0 10px}
+#mqr{background:#fff;padding:8px;border-radius:6px;line-height:0}
+.mst{margin:0;font-weight:800;color:var(--red);font-size:16px}
+.mst.on{color:var(--ok)}
+@media(max-width:560px){.mbox{grid-template-columns:1fr;justify-items:center}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.side{position:sticky;top:12px;background:var(--sky);border-radius:8px;padding:14px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+.side .qs{max-height:none;flex:1;overflow:auto}
+.qn{background:var(--red);color:#fff;border-radius:12px;padding:0 9px;font-size:13px;line-height:22px}
+.qn:empty{display:none}
+.qs div.new{animation:fl 2.5s}
+@keyframes fl{0%,40%{background:#ffe9a8}}
+@media(prefers-reduced-motion:reduce){.qs div.new{animation:none}}
+@media(max-width:1200px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none;order:-1}.side .qs{max-height:260px}.lmain{display:contents}.top{order:-2}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+@media(max-width:760px){.top{grid-template-columns:1fr}.speak{grid-template-columns:1fr}.mic{width:100%;grid-auto-flow:column;min-height:56px}}
+
+/* 휴대폰 화면 공통 (근로자·관리자 마이크) */
+.w main,.g main{max-width:640px;padding-top:14px}
+.w header,.g header{padding-top:10px}
+.w h1,.g h1{font-size:20px}
+.w .ds,.g .ds{height:18px}
+
+/* 근로자 */
+.pickt{text-align:center;color:var(--navy);font-weight:700;font-size:18px;margin:8px 0 2px}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.langs button{min-height:76px;border-radius:8px;border:1px solid var(--line);background:var(--sky);color:var(--navy);font-size:20px;font-weight:800;padding:8px}
+.langs button small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.langs button:active{background:var(--navy);color:#fff}
+.msgs{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.m{background:var(--sky);border-radius:8px;padding:14px 16px;border:2px solid transparent}
+.m:first-child{border-color:var(--navy);background:#fff}
+.m.d{border-color:var(--red)!important;background:var(--redbg)!important}
+.m .dg{display:flex;gap:6px;align-items:center;color:var(--red);font-weight:800;font-size:18px;margin-bottom:4px}
+.m .tx{font-size:clamp(22px,6vw,30px);line-height:1.35;font-weight:700;margin:0;overflow-wrap:anywhere;color:#1a1a1a}
+.m .ko{font-size:14px;color:var(--sub);margin:6px 0 0}
+.m .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.m .row button{display:flex;gap:6px;align-items:center;min-height:48px;border-radius:8px;padding:0 14px;font-size:16px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700}
+.m .row .ack{background:var(--ok);border-color:var(--ok);color:#fff}
+.m .row .ack[disabled]{opacity:.6}
+.m time{display:block}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.askbar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--navy);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:16px}
+.askbar .mic{width:56px;min-height:48px}
+.askbar .mic svg{width:26px;height:26px}
+.askbar .pri{padding:0 18px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick button{min-height:56px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:4px 6px;font-size:14px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.quick button:first-child{background:var(--ok);border-color:var(--ok);color:#fff}
+.quick button:last-child{color:var(--red);border-color:#e3b5af}
+.empty{color:var(--sub);text-align:center;padding:32px 8px;font-size:18px}
+
+/* 관리자 마이크 (휴대폰) */
+.gst{display:flex;align-items:center;gap:8px;background:var(--sky);color:var(--navy);font-weight:700;border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.gst.bad{background:var(--redbg);color:var(--red)}
+#gmic{width:100%;min-height:132px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:24px;border-radius:12px}
+#gmic svg{width:40px;height:40px}
+.gsend{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.g .pg div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g .pg div button:last-child:nth-child(odd){grid-column:span 2}
+.g .pg button{font-size:14px;min-height:52px}
+.g h3{margin-top:18px}
+
+/* 번역 띠: 화면 맨 위 가로 칸, 바탕은 아래 슬라이드 색을 흐리게 */
+.sp #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#1b2747}
+#bg canvas{position:absolute;left:-80px;top:-80px;width:calc(100% + 160px);height:calc(100% + 160px);filter:blur(34px);transition:opacity 1.2s}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff1c,#fff0 45%);border-bottom:1px solid #ffffff40}
+.strip{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) auto}
+.cols{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));min-height:0}
+.c{display:flex;flex-direction:column;min-height:0;padding:8px 16px 6px;border-inline-end:1px solid #ffffff2e}
+.c:first-child{padding-bottom:26px}
+button.c.add{align-items:center;justify-content:center;border-width:0 1px 0 0;border-radius:0;background:none;color:#d3daec;font-size:16px;font-weight:500;cursor:pointer;height:auto}button.c.add:hover{background:#ffffff14}
+.c h2{margin:0 0 2px;font-size:15px;line-height:1.3;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.c h2 small{font-size:13px;font-weight:500;color:#d3daec}
+.t{flex:1;min-height:0;overflow:auto;font-size:var(--fs);line-height:1.36;font-weight:700;color:#fff;overflow-wrap:anywhere;scrollbar-width:none;text-shadow:0 1px 3px #0b132c80}
+.t p{margin:0 0 .3em}
+.t p:not(:last-child):not(.d){opacity:.68}
+.t .w{color:#d3daec;font-weight:500}
+.t .d{background:#BE2F22;border-radius:10px;padding:.08em .45em;text-shadow:none;width:fit-content;max-width:100%}
+.t s{display:block;text-decoration:none;font-size:14px;font-weight:500;color:#e6eaf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk{font-family:inherit;min-height:0;border:0;background:none!important;color:inherit;padding:2px 6px;vertical-align:middle;font-size:.72em;line-height:1;opacity:.8;cursor:pointer}.sk:hover{opacity:1}.sk svg{width:1.4em;height:1.4em;vertical-align:middle}h2 .sk{font-size:15px}
+.rail{display:grid;grid-auto-rows:minmax(0,54px);align-content:center;gap:4px;padding:8px 10px}
+.rail button{width:66px;height:100%;min-height:40px;padding:2px;border:0;border-radius:12px;background:#ffffff1a;color:#fff;font-size:13px;line-height:1.15;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.rail button:hover{background:#ffffff38}
+.rail svg{width:20px;height:20px;flex:none}
+.rail button.main{background:#fff;color:#152C7D}
+.rail button.on,.rail button.new{background:#BE2F22;color:#fff}
+.stx{position:absolute;left:16px;bottom:5px;font-size:13px;color:#d3daec;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.type{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:flex;gap:8px;padding:8px;border-radius:16px;background:#101a38f2;box-shadow:0 6px 24px #0006;z-index:3}
+@media(max-height:270px){.rail{grid-template-columns:auto auto;padding:6px}.rail button{width:58px}.rail .main{grid-column:span 2;width:100%}}
+@media(max-aspect-ratio:1/1){.strip{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}.c{border-inline-end:0;border-bottom:1px solid #ffffff2e}.c:first-child{padding-bottom:8px}.rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:54px;padding-bottom:28px}.rail button{width:100%}.c.add{display:none}.stx{max-width:90vw}}
+@media(prefers-reduced-motion:reduce){#bg canvas{transition:none}}
+
+#bg{display:none}.sp #bg{display:block}
+html:has(.sp),body.sp{height:100%;overflow:hidden}
+.sp>header,.sp>footer{display:none}
+.sp main{padding:0;margin:0;max-width:none;height:100%;width:100%}
+#mgr .gsend{position:sticky;bottom:0;padding-block:10px;margin-top:14px}#mgr .gsend input{font-size:18px}
+#glog .sks{padding:0;border:0;background:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#glog .sks button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:#ffffff1a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}#glog .sks svg{width:18px;height:18px}
+.spov{position:fixed;inset:0;background:#16203f;z-index:5;padding:24px;overflow:auto;text-align:center}
+.spov h2{font-size:28px;margin:6px 0 4px}.spov h3{justify-content:center;margin:18px 0 6px}
+.spov .chips{justify-content:center;margin:14px 0}
+.spov .chip{min-height:48px;font-size:18px;padding:6px 18px;border-radius:24px}
+#spqr{display:inline-block;background:#fff;margin:14px 0;padding:12px;border-radius:12px}
+#spqr img,#spqr canvas{width:min(70vw,52vh)!important;height:auto!important}
+
+/* 어두운 유리 테마: 번역 띠, 근로자 폰, 관리자 폰 */
+body:is(.sp,.w,.g){color-scheme:dark;--bg:transparent;--ink:#fff;--sub:#c5cee4;--navy:#fff;--navy2:#dfe5f5;--sky:#ffffff1a;--gray:#ffffff12;--line:#ffffff3d;--red:#BE2F22;--redbg:#BE2F22;--ok:#1E8449;color:#fff}
+body:is(.w,.g)::before{content:"";position:fixed;inset:-80px;z-index:-1;background:radial-gradient(60% 40% at 15% 8%,#4a6bb5,#0000),radial-gradient(70% 45% at 95% 45%,#33589c,#0000),radial-gradient(70% 40% at 20% 100%,#2b4283,#0000),#18234a}
+body:is(.sp,.w,.g) :is(textarea,input:not([type=checkbox]),.btn,.chip,.pg button,.qs,.log,.quick button,.m .row button){background:#ffffff1a;color:#fff;border-color:var(--line)}
+body:is(.sp,.w,.g) ::placeholder{color:#c5cee4}
+body:is(.sp,.w,.g) :is(.pri,.chip[aria-pressed=true]){background:#fff;color:#152C7D}
+body:is(.w,.g) .mic{background:#fff;color:#152C7D}
+body:is(.w,.g) .mic.on{background:var(--red);color:#fff}
+body:is(.w,.g) .ds{filter:brightness(0) invert(1)}
+body:is(.w,.g) footer img{background:#fff;border-radius:8px;padding:4px 8px;height:34px}
+body:is(.w,.g) header{border-bottom:1px solid var(--line)}
+body:is(.w,.g) h3::before{border-radius:3px}
+body:is(.w,.g) :is(.m,.langs button,.gst,.log,.qs,.mic,.pri,.btn,textarea,input:not([type=checkbox]),.quick button,.pg button,.m .row button){border-radius:14px}
+.w .m{border:1px solid var(--line)}
+.w .m:first-child{background:#ffffff2e;border-color:#ffffff80}
+.w .m:not(:first-child):not(.d) .tx{font-size:22px;opacity:.85}
+.w .m .tx,.w .m .dg{color:#fff}.w .m.d :is(.ko,time){color:#ffe3df}
+.w .m .row .ack,.w .quick button:first-child{background:#1E8449!important;border-color:#1E8449!important}
+.w .quick button:last-child{background:#BE2F22!important;border-color:#BE2F22!important;color:#fff}
+.g .gst.bad{color:#fff}
+.w .askbar,.g .gsend{background:#1d2b58;border-top:1px solid var(--line);margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw)}
+.w .langs button:active,.g .pg button:active{background:#fff;color:#152C7D}
+
+/* PC 관리자 화면 */
+body:not(.w,.g,.sp){background:linear-gradient(160deg,#dfe7f7,#f4f6fb 45%,#e3e9f5) fixed}
+body:not(.w,.g,.sp) header{background:#ffffffb3;border-bottom:1px solid #ffffff;box-shadow:0 1px 12px #152c7d1a}
+body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg){background:#ffffffb8;box-shadow:0 1px 10px #152c7d14}
+body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg,.qrbox,.qs,.log,.mic,.pri,.btn,textarea,input:not([type=checkbox]),.pg button,.warn){border-radius:14px}
+body:not(.w,.g,.sp) .qrbox{align-self:start}
+body:not(.w,.g,.sp) .cur{border-top:1px solid var(--line)}
+
+/* 둥근 유리 카드 */
+#bg::after{border-bottom:0}
+.strip{padding:10px;gap:10px}
+.cols{gap:10px;grid-auto-rows:minmax(0,1fr)}
+.c,.c:first-child,button.c.add{border:1px solid #ffffff2b;border-radius:24px;background:#0c153852;box-shadow:inset 0 1px 0 #ffffff24,0 4px 14px #0a102838;padding:9px 12px 8px}
+.c:first-child{padding-bottom:24px}
+.c h2{margin:0 0 5px;gap:4px}
+.c h2 b{background:#ffffff26;border-radius:99px;padding:1px 12px;font-weight:700}
+.c h2 small{margin-inline-start:4px}
+.t{padding-inline:6px;border-radius:14px}
+.t .d{border-radius:16px;padding:.1em .55em;margin-inline:-6px;max-width:calc(100% + 12px)}
+button.c.add{border-style:dashed;background:#0c153826;box-shadow:none}
+.rail{padding:0;gap:7px}
+.rail button{border-radius:18px;background:#0c153852;border:1px solid #ffffff2b}
+.rail button.main{border-radius:22px;background:#fff;border-color:#fff}
+.rail button.on,.rail button.new{background:#BE2F22;border-color:#BE2F22}
+.stx{left:28px;bottom:14px;font-size:13px}
+.type{border-radius:28px;bottom:14px;border:1px solid #ffffff33}.type input,.type button{border-radius:20px!important}
+@media(max-height:270px){.rail button{width:60px}.rail .main{width:100%}}
+@media(max-aspect-ratio:1/1){.stx{bottom:4px;left:18px}.rail{padding-bottom:20px}.rail button{width:100%}.c:first-child{padding-bottom:8px}}
+.spov .pri{border-radius:24px!important}#spqr{border-radius:24px!important;padding:18px}
+body:is(.w,.g) :is(.m,.log,.qs){border-radius:26px!important}
+body:is(.w,.g) :is(.langs button,.quick button,.pg button){border-radius:22px!important}
+body:is(.w,.g) :is(.gst,.btn,.pri,textarea,input:not([type=checkbox]),.m .row button,.askbar .mic){border-radius:99px!important}
+body:is(.w,.g) #gmic{border-radius:36px!important}
+body:is(.w,.g) header{border-bottom:0}
+body:is(.w,.g) h3::before{width:8px;height:8px;border-radius:50%!important}
+.w .askbar,.g .gsend{border:1px solid #ffffff2b;border-radius:99px!important;margin-inline:0!important;padding:7px!important;bottom:10px!important;box-shadow:0 6px 20px #0a102866}
+.w .askbar input,.g .gsend input{border-color:transparent;background:none!important}
+body:not(.w,.g,.sp) :is(.card,.side,.mbox,.lg,.qrbox){border-radius:26px!important}
+body:not(.w,.g,.sp) :is(.qs,.log,textarea,.pg button,.mic,.warn){border-radius:20px!important}
+body:not(.w,.g,.sp) :is(.btn,.pri,input:not([type=checkbox]),select){border-radius:99px!important}
+body:not(.w,.g,.sp) .speak .pri{border-radius:22px!important}
+body:not(.w,.g,.sp) #qr{border-radius:20px!important}
+body:not(.w,.g,.sp) h3::before{width:8px;height:8px;border-radius:50%!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="site">남양주 센트럴 N49</span>
+    <h1 id="ttl">다국어 실시간 통역</h1>
+  </div>
+  <div class="hr">
+    <img class="ds" src="data:image/png;base64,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" alt="두산건설">
+    <div class="st"><span class="dot" id="dot"></span><span id="stTx">연결 준비 중</span></div>
+  </div>
+</header>
+
+<!-- ===== 관리자 화면 ===== -->
+<main id="host" class="hidden">
+ <div class="layout">
+ <div class="lmain">
+  <div class="top">
+    <div class="qrbox">
+      <p class="qrt" id="qrt">근로자 접속 QR</p>
+      <div id="qr"></div>
+      <p class="url hidden" id="url"></p>
+      <div class="muted">휴대폰 카메라로 QR을 찍으면 접속됩니다</div>
+      <div class="joined" id="joined"></div>
+      <div class="bar" style="justify-content:center">
+        <button class="btn" id="newRoom" type="button">새 방 만들기</button>
+        <button class="btn" id="copyUrl" type="button">주소 복사</button>
+      </div>
+    </div>
+    <div>
+      <div class="chips" id="chips" aria-label="번역할 언어"></div>
+      <div class="speak">
+        <button class="mic hidden" id="mic" type="button" aria-label="말하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="micTx">말하기</span>
+        </button>
+        <div>
+          <textarea id="src" placeholder="한국어로 입력하세요 (Ctrl+Enter 전송). 말로 하려면 오른쪽 아래 마이크(관리자 폰)"></textarea>
+          <p class="live" id="live"></p>
+        </div>
+        <button class="pri" id="send" type="button">전송</button>
+      </div>
+      <div class="opts">
+        <label class="hidden"><input type="checkbox" id="auto" checked> 말이 끝나면 바로 전송</label>
+        <label><input type="checkbox" id="askAck"> 이해 확인 받기</label>
+        <label>글자 크기
+          <select id="fs"><option value="20px">작게</option><option value="26px" selected>보통</option><option value="34px">크게</option><option value="44px">아주 크게</option></select>
+        </label>
+        <button class="btn mbtn" id="spShow" type="button" title="화면 맨 위에 번역, 그 아래에 PPT를 띄웁니다"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v6M15 4v6"/></svg>PPT + 번역 화면</button>
+        <button class="btn mbtn" style="margin-inline-start:0" id="pShow" type="button" title="PowerPoint 슬라이드 쇼 글자를 접속한 근로자 언어로 빔 화면 아래에 자막으로 띄웁니다"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M12 16v4M7 12h6"/></svg><span id="pTx">화면 실시간 번역</span></button>
+        <button class="btn mbtn" id="mShow" style="margin-inline-start:0" type="button" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>마이크</button>
+      </div>
+      <p class="muted hidden" id="pSt" style="margin:0 0 6px;text-align:end"></p>
+      <div id="mBox" class="mbox hidden">
+        <div id="mqr"></div>
+        <div>
+          <p class="mst" id="mSt">관리자 폰: 연결 안 됨</p>
+          <p class="muted" style="margin:4px 0 0">관리자 휴대폰으로 QR을 찍으면 휴대폰이 무선 마이크가 됩니다. 휴대폰에서 말한 내용이 근로자 전체에게 나가니 관리자만 찍으세요.</p>
+          <div class="bar"><button class="btn" id="mReset" type="button">마이크 QR 바꾸기</button></div>
+        </div>
+      </div>
+      <div class="pre" id="presets"></div>
+      <p class="err" id="err"></p>
+    </div>
+  </div>
+
+  <div class="cur" id="cur">
+    <div class="ko" id="curKo">아직 보낸 말이 없습니다.</div>
+    <div class="warn hidden" id="warn"></div>
+    <div class="muted" id="curMeta"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>보낸 내용과 이해 확인</h3>
+      <div class="log" id="log"><div class="muted">보낸 말이 시간순으로 쌓입니다.</div></div>
+      <div class="bar"><button class="btn" id="copyLog" type="button">기록 복사</button><button class="btn" id="clearLog" type="button">기록 지우기</button><span class="muted" id="copied"></span></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>현장 용어집</h3>
+      <p class="muted">왼쪽 말을 오른쪽 말로 바꾼 뒤 번역합니다.</p>
+      <div class="glbox" id="gl"></div>
+      <div class="bar"><button class="btn" id="glAdd" type="button">용어 추가</button><button class="btn" id="glReset" type="button">기본값으로</button></div>
+    </div>
+    <div>
+      <h3>설정</h3>
+      <p class="muted">위험 단어 (쉼표로 구분). 이 단어가 들어간 말은 근로자 폰에 빨간 경고와 진동으로 표시되고, 이해 확인을 자동으로 요청합니다.</p>
+      <textarea id="dwords" style="min-height:70px"></textarea>
+      <p class="muted" style="margin-top:12px">자주 쓰는 문장 (한 줄에 한 문장, #으로 시작하는 줄은 묶음 이름). 관리자 폰에도 같이 나옵니다.</p>
+      <textarea id="preTx" style="min-height:220px;font-size:15px"></textarea>
+      <div class="bar"><button class="btn" id="preReset" type="button">문장 기본값으로</button></div>
+    </div>
+  </div>
+ </div>
+ <aside class="side">
+  <h3>근로자 질문 <span class="qn" id="qn"></span></h3>
+  <div class="qs" id="qs"><div class="muted">근로자가 보낸 질문이 한국어로 표시됩니다.</div></div>
+ </aside>
+ </div>
+</main>
+
+<!-- ===== 관리자 폰(무선 마이크) 화면 ===== -->
+<main id="mgr" class="hidden" style="max-width:720px">
+  <p class="gst" id="gSt">PC 연결 확인 중…</p>
+  <button class="mic" id="gmic" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <span id="gmicTx">눌러서 말하기</span>
+  </button>
+  <p class="live" id="glive" style="font-size:18px"></p>
+  <div class="hidden"><h3>근로자 질문</h3></div>
+  <div class="qs hidden" id="gqs"><div class="muted">근로자가 보낸 질문이 여기에 뜹니다.</div></div>
+  <a class="btn" id="gapp" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--navy);font-weight:700;margin-top:10px">사진·PPT 보면서 통역하기</a>
+  <h3>보낸 말</h3>
+  <p class="muted" style="margin:0 0 6px">언어를 누르면 교육장 PC 스피커로 발음이 나옵니다.</p>
+  <div class="log" id="glog"><div class="muted">아직 보낸 말이 없습니다.</div></div>
+  <h3>자주 쓰는 문장</h3>
+  <div class="pre" id="gpre"></div>
+  <div class="gsend">
+    <input id="gtx" placeholder="채팅으로 번역하기" autocomplete="off" enterkeyhint="send">
+    <button class="pri" id="gsend" type="button">전송</button>
+  </div>
+</main>
+
+<!-- ===== 화면 맨 위 번역 띠 ===== -->
+<div id="bg"></div>
+<main id="panel" class="hidden">
+  <div class="strip">
+    <div class="cols" id="spLs"></div>
+    <nav class="rail" aria-label="조작">
+      <button id="spMic" class="main" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>말하기</span></button>
+      <button id="spTy" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>글쓰기</button>
+      <button id="spQ" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>접속 QR</button>
+      <button id="spLang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>설정</button>
+      <button id="spX" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>닫기</button>
+    </nav>
+  </div>
+  <span class="stx" id="spSt" role="status">연결 중…</span>
+  <form id="spF" class="type hidden"><input id="spTx" autocomplete="off" placeholder="한국어로 쓰면 번역됩니다" aria-label="글자로 보내기"><button class="pri" type="submit">번역</button></form>
+  <div class="spov hidden" id="spPick">
+    <h2>번역할 언어를 고르세요</h2>
+    <p class="muted">고른 언어만 이 창에 나옵니다. 2~4개가 보기 좋습니다.</p>
+    <div class="chips" id="spChips"></div>
+    <h3>글자 크기</h3>
+    <div class="chips"><button class="chip" id="spDn" type="button">가− 작게</button><button class="chip" id="spUp" type="button">가+ 크게</button><button class="chip" id="spHk" type="button">한국어 숨기기</button></div>
+    <h3>번역이 사라지는 시간</h3>
+    <div class="chips" id="spKeep"></div>
+    <p class="err" id="spErr"></p>
+    <button class="pri" id="spOk" type="button">확인</button>
+  </div>
+  <div class="spov hidden" id="spQrBox">
+    <h2>근로자 접속 QR</h2>
+    <div id="spqr"></div><br>
+    <button class="pri" id="spQx" type="button">닫기</button>
+  </div>
+</main>
+
+<!-- ===== 근로자 화면 ===== -->
+<main id="worker" class="hidden">
+  <div id="pick">
+    <p class="pickt">Choose your language</p><p class="muted" style="text-align:center;margin:0">언어를 고르세요</p>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div id="nameStep" class="hidden">
+    <p class="pickt" id="nmT">Enter your name</p>
+    <p class="muted" style="text-align:center;margin:0">이름을 적어 주세요</p>
+    <input id="wname" maxlength="20" autocomplete="name" enterkeyhint="go" style="margin-top:14px;font-size:22px;text-align:center;min-height:56px">
+    <button class="pri" id="nmGo" type="button" style="width:100%;margin-top:10px;min-height:56px">Start</button>
+    <button class="btn" id="nmBack" type="button" style="width:100%;margin-top:8px">← Language</button>
+  </div>
+  <div id="feed" class="hidden">
+    <div class="wtop">
+      <button class="btn" id="chg" type="button"></button>
+      <label class="muted" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="autoplay" checked style="width:20px;height:20px"> <span id="lAuto">Auto read</span></label>
+    </div>
+    <div class="quick" id="quick"></div>
+    <div class="msgs" id="msgs"><div class="empty" id="wait">…</div></div>
+    <div class="askbar">
+      <button class="mic" id="wmic" type="button" aria-label="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input id="wtx" autocomplete="off">
+      <button class="pri" id="wsend" type="button">&#10148;</button>
+    </div>
+  </div>
+</main>
+
+<footer><img src="data:image/png;base64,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" alt="We've"><span>두산건설 남양주 센트럴 N49 현장</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
+<script>
+{
+/* ---------- 공통 ---------- */
+const LANGS=[
+  {c:'vi',ko:'베트남어',n:'Tiếng Việt',mm:'vi',sr:'vi-VN',on:1},
+  {c:'zh',ko:'중국어',n:'中文',mm:'zh-CN',sr:'zh-CN',on:1},
+  {c:'uz',ko:'우즈벡어',n:'Oʻzbekcha',mm:'uz',sr:'uz-UZ',on:1},
+  {c:'ru',ko:'러시아어',n:'Русский',mm:'ru',sr:'ru-RU',on:1},
+  {c:'th',ko:'태국어',n:'ภาษาไทย',mm:'th',sr:'th-TH',on:1},
+  {c:'km',ko:'캄보디아어',n:'ភាសាខ្មែរ',mm:'km',sr:'km-KH',on:1},
+  {c:'ne',ko:'네팔어',n:'नेपाली',mm:'ne',sr:'ne-NP',on:1},
+  {c:'mn',ko:'몽골어',n:'Монгол',mm:'mn',sr:'mn-MN',on:0},
+  {c:'id',ko:'인도네시아어',n:'Indonesia',mm:'id',sr:'id-ID',on:0},
+  {c:'my',ko:'미얀마어',n:'မြန်မာ',mm:'my',sr:'my-MM',on:0},
+  {c:'en',ko:'영어',n:'English',mm:'en',sr:'en-US',on:0}
+];
+const L=c=>LANGS.find(l=>l.c===c);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem('qtr-'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('qtr-'+k,JSON.stringify(v))}catch{}}};
+if(location.hash.startsWith('#mv=')){
+  const h=location.hash.slice(4);history.replaceState(null,'',location.pathname+location.search);
+  if(document.referrer.startsWith('https://jung123441.github.io/')&&!localStorage.getItem('qtr-room'))try{const o=JSON.parse(decodeURIComponent(h));for(const k in o)if(/^qtr-[a-z0-9-]+$/.test(k)){JSON.parse(o[k]);localStorage.setItem(k,o[k])}}catch{}
+}
+const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(n);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
+const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}`};
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const WARN='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg>';
+const SPK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+function status(s,t){$('dot').className='dot '+(s||'');$('stTx').textContent=t}
+
+/* 실시간 전달: 무료 공개 MQTT 서버 2곳에 동시에 보내고 받음 (한쪽이 끊겨도 동작) */
+const PANEL=new URLSearchParams(location.search).get('v')==='split';
+const isW=location.search.includes('r=');
+if(!isW){const s=document.querySelector('header .st');if(s)document.getElementById('qrt').appendChild(s)}
+const subs=new Map(); // topic -> fn
+const seen=new Set();
+const clients=[];
+const onUp=[]; // 연결될 때마다 실행
+function upd(){const n=clients.filter(c=>c.connected).length;status(n?'on':'bad',isW?(n?'':'…'):(n?`연결됨 (${n}/${clients.length})`:'연결 끊김, 다시 연결 중'))}
+function busStart(){
+  if(!window.mqtt){status('bad',isW?'×':'전달 모듈을 불러오지 못했습니다');return}
+  for(const url of BROKERS){
+    const c=mqtt.connect(url,{clientId:'dtbm_'+rid(10),clean:true,reconnectPeriod:3000,connectTimeout:8000,keepalive:30});
+    c.on('connect',()=>{for(const t of subs.keys())c.subscribe(t);upd();for(const f of onUp)try{f()}catch{}});
+    c.on('close',upd);c.on('offline',upd);c.on('error',()=>{});
+    c.on('message',(t,p)=>{try{const m=JSON.parse(p.toString());const k=t+'|'+(m.mid||'');if(m.mid){if(seen.has(k))return;seen.add(k);if(seen.size>3000)seen.clear()}const fn=subs.get(t);fn&&fn(m)}catch{}});
+    clients.push(c);
+  }
+  upd();
+}
+async function pub(topic,obj,retain=false){
+  const live=clients.filter(c=>c.connected);
+  if(!live.length)throw new Error('offline');
+  const s=JSON.stringify({...obj,mid:obj.mid||rid(10)});
+  for(const c of live)c.publish(topic,s,{qos:0,retain});
+}
+function sub(topic,fn){
+  subs.set(topic,fn);
+  for(const c of clients)if(c.connected)c.subscribe(topic);
+  return ()=>{subs.delete(topic);for(const c of clients)if(c.connected)c.unsubscribe(topic)};
+}
+
+/* 번역: 크롬 내장 번역 → MyMemory → 구글 */
+const trCache=new Map(),trAvail=new Map(),done=new Map();
+async function trChrome(t,s,d){
+  if(!('Translator' in self))throw 0;
+  const k=s+'>'+d;
+  if(!trAvail.has(k))trAvail.set(k,Translator.availability({sourceLanguage:s,targetLanguage:d}).catch(()=>'unavailable'));
+  if(await trAvail.get(k)!=='available')throw 0; // 내려받기가 필요한 언어는 기다리지 않고 건너뜀
+  if(!trCache.has(k))trCache.set(k,Translator.create({sourceLanguage:s,targetLanguage:d}));
+  const tr=await trCache.get(k).catch(e=>{trCache.delete(k);throw e});
+  return await tr.translate(t);
+}
+function chunks(t){
+  const parts=t.match(/[^.!?。\n]+[.!?。]?\s*/g)||[t],out=[];let cur='';
+  for(const p of parts){if((cur+p).length>140&&cur){out.push(cur);cur=''}cur+=p}
+  if(cur)out.push(cur);
+  return out.flatMap(c=>c.length>140?c.match(/.{1,140}/gs):[c]);
+}
+async function trMM(t,s,d){
+  const em=st.get('email','');
+  const res=await Promise.all(chunks(t).map(async c=>{ // 긴 문장은 조각을 동시에 번역
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(c)}&langpair=${s}|${d}${em?'&de='+encodeURIComponent(em):''}`,{signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
+    const j=await r.json();
+    if(j.quotaFinished||String(j.responseStatus)!=='200')throw new Error('quota');
+    return j.responseData.translatedText;
+  }));
+  return res.join(' ');
+}
+async function trG(t,s,d){
+  const r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${s}&tl=${d}&dt=t&q=${encodeURIComponent(t)}`);
+  if(!r.ok)throw 0;
+  const j=await r.json();return j[0].map(x=>x[0]).join('');
+}
+const engUsed={};
+async function translate(t,s,d){
+  const key=s+'>'+d+':'+t;
+  if(done.has(key))return done.get(key); // 같은 문장은 바로
+  const r=await translate0(t,s,d);
+  done.set(key,r);if(done.size>500)done.delete(done.keys().next().value);
+  return r;
+}
+async function translate0(t,s,d){
+  const ls=L(s)||{c:s,mm:s},ld=L(d)||{c:d,mm:d};
+  const cs=s==='ko'?'ko':ls.c,cd=d==='ko'?'ko':ld.c;
+  try{const r=await trChrome(t,cs,cd);engUsed[d]='내장';return r}catch{}
+  try{const r=await trMM(t,s==='ko'?'ko':ls.mm,d==='ko'?'ko':ld.mm);engUsed[d]='MyMemory';return r}catch(e){if(e.message==='quota')engUsed.quota=1}
+  const r=await trG(t,s==='ko'?'ko':ls.mm,d==='ko'?'ko':ld.mm);engUsed[d]='Google';return r;
+}
+
+/* 음성 출력 */
+/* queue=true: 자동 읽기. 앞 문장을 끊지 않고 이어서 읽음 */
+const aq=[];let aBusy=false;const au=new Audio();
+au.onended=au.onerror=()=>{aBusy=false;aNext()};
+function aNext(){if(aBusy||!aq.length)return;const [t,l]=aq.shift();aBusy=true;au.src=`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${l}&q=${encodeURIComponent(t)}`;au.play().catch(()=>{aBusy=false;aNext()})}
+function speak(text,lang,queue=false){
+  try{
+    const voices=speechSynthesis.getVoices();
+    const base=lang.split('-')[0];
+    const v=voices.find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(base));
+    if(v){if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u);return}
+  }catch{}
+  if(!queue){aq.length=0;au.pause();aBusy=false}
+  for(const p of chunks(text))aq.push([p,lang.split('-')[0]]);
+  aNext();
+}
+const speaking=()=>{try{return speechSynthesis.speaking||aBusy}catch{return aBusy}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch{}
+
+const params=new URLSearchParams(location.search);
+const ROOM=params.get('r'),MKEY=params.get('m');
+const PRE0=`# 작업 시작
+지금부터 작업 전 안전교육을 시작하겠습니다.
+잘 들리면 손을 들어 주세요.
+오늘 작업 내용을 설명하겠습니다.
+이해했으면 휴대폰에서 이해했어요를 눌러 주세요.
+오늘 작업 위치와 위험 요소를 알려 드리겠습니다.
+# 보호구
+안전모 턱끈을 꼭 매세요.
+안전대 고리는 항상 걸고 작업하세요.
+작업 전에 보호구를 서로 확인하세요.
+안전화와 장갑을 꼭 착용하세요.
+보호구가 없거나 망가지면 바로 말하세요.
+# 추락·장비
+개구부 덮개를 마음대로 치우지 마세요.
+크레인 작업 반경 안으로 들어가지 마세요.
+신호수 신호 없이 장비에 다가가지 마세요.
+인양물 아래로 지나가지 마세요.
+위험하면 바로 작업을 멈추고 관리자를 부르세요.
+# 건강
+몸이 아프거나 어지러우면 바로 관리자에게 말하세요.
+추우면 휴게실에서 몸을 녹이고 작업하세요.
+물을 자주 마시고 쉬는 시간을 지키세요.
+술을 마신 다음 날은 작업 전에 꼭 말하세요.
+다치면 지체 없이 보고하세요.
+# 현장 수칙·마무리
+질문이 있으면 휴대폰으로 보내세요.
+흡연은 흡연구역에서만 하세요.
+화장실을 꼭 사용하세요.
+작업이 끝나면 주변을 정리하세요.
+오늘도 안전하게 작업합시다.`;
+function parsePre(t){const gs=[];let g=null;for(let s of String(t||'').split('\n')){s=s.trim();if(!s)continue;if(s.startsWith('#')){g={g:s.replace(/^#+\s*/,''),s:[]};gs.push(g)}else{if(!g){g={g:'',s:[]};gs.push(g)}g.s.push(s.slice(0,300))}}return gs.filter(x=>x.s.length)}
+function preHTML(gs,attr){let i=0;const flat=[];const html=gs.map(g=>`<div class="pg">${g.g?`<h4>${esc(g.g)}</h4>`:''}<div>${g.s.map(s=>{flat.push(s);return `<button type="button" ${attr}="${i++}">${esc(s)}</button>`}).join('')}</div></div>`).join('');return {html,flat}}
+
+/* ================= 화면 맨 위 번역 띠 (관리자 화면이 번역해서 BroadcastChannel로 넘겨줌) ================= */
+if(PANEL){
+  document.title='실시간 번역 창';document.body.classList.add('sp');$('panel').classList.remove('hidden');
+  const bc=new BroadcastChannel('qtr-split');
+  let ls=st.get('spl',['vi','zh','uz']).filter(L),fs=st.get('spfs3',26),hk=st.get('sphk',false),lnk='',hostAt=0,rec=null,recOn=false,gen=0;
+  let items=[];const itv={};let itKo='';
+  let keep=st.get('spkeep',10),vis='';const last={}; // 말한 내용은 keep초 뒤 화면에서 지움 (0이면 계속 보임)
+/* 흐린 바탕: PC 프로그램이 보낸 슬라이드 색(12x5칸)을 어둡게 눌러 깔아 흰 글자가 항상 읽히게 함 */
+  let palOld='';
+  function paint(hex){
+    if(hex===palOld||!/^([0-9a-f]{6}){60}$/.test(hex))return;palOld=hex;
+    const c=document.createElement('canvas');c.width=12;c.height=5;const x=c.getContext('2d');
+    for(let i=0;i<60;i++){const v=[0,2,4].map((k,j)=>Math.round(parseInt(hex.substr(i*6+k,2),16)*.3+[20,38,92][j]*.7));x.fillStyle=`rgb(${v})`;x.fillRect(i%12,i/12|0,1,1)}
+    const old=[...$('bg').children];c.style.opacity=0;$('bg').append(c);c.offsetWidth;c.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),1300);
+  }
+  paint(Array.from({length:60},(_,i)=>['2f4f9a','3f6fae','6f8fc4','26407e','4a5fa8'][(i*7+(i/12|0)*3)%5]).join('')); // PPT가 없을 때
+  // 새 문장이 칸보다 길면 글자를 줄여 한눈에 들어오게 함
+  function fit(el,max,all){let f=max;el.style.fontSize=f+'px';const p=el.lastElementChild;while(p&&f>15&&p.offsetHeight>el.clientHeight)el.style.fontSize=(f-=1.5)+'px';while(!all&&el.children.length>1&&el.scrollHeight>el.clientHeight+2)el.firstElementChild.remove()} // 반쯤 잘린 앞 문장은 뺌
+  const showing=i=>!keep||Date.now()-(i.at||0)<keep*1000;
+  function say1(c,i){i=i||last[c];if(!i||!i.tr[c]){$('spSt').textContent='아직 읽을 말이 없습니다';return}i.at=Date.now();bc.postMessage({t:'spk',on:1});speak(i.tr[c],L(c).sr)}
+  let spkWas=false;setInterval(()=>{const s=speaking();if(s||spkWas)bc.postMessage({t:'spk',on:s?1:0});spkWas=s;const v=items.filter(showing).map(i=>i.id).join();if(v!==vis){vis=v;draw()}},400);
+  const hi=first=>bc.postMessage({t:'hi',langs:ls,first});
+  function boxes(){
+    const n=Math.max(3,ls.length)+(hk?0:1);$('spLs').style.setProperty('--n',n>5?Math.ceil(n/2):n);
+    $('spLs').innerHTML=(hk?'':'<section class="c"><h2><b>한국어</b></h2><div class="t" id="spKoT"></div></section>')+ls.map(c=>`<section class="c"><h2><b>${esc(L(c).n)}</b><small>${L(c).ko}</small><button class="sk" type="button" data-sk="${c}" title="마지막 말 듣기" aria-label="${L(c).ko} 마지막 말 듣기">${SPK}</button></h2><div class="t" data-sp="${c}" lang="${c}"></div></section>`).join('')+Array(Math.max(0,3-ls.length)).fill('<button class="c add" type="button" data-add="1">+ 언어 추가</button>').join('');
+    document.documentElement.style.setProperty('--fs',fs+'px');$('spHk').textContent=hk?'한국어 보이기':'한국어 숨기기';
+    draw();
+  }
+  function fill(el,rows,it){
+    const end=el.scrollHeight-el.scrollTop-el.clientHeight<80; // 위로 올려 읽는 중이면 그대로 둠
+    el.innerHTML=rows.map(r=>`<p${r.d?' class="d"':''}>${esc(r.x)}${r.k?`<button class="sk" type="button" data-sk="${r.k}" aria-label="발음 듣기">${SPK}</button>`:''}</p>`).join('')+(it?`<p class="w it">${esc(it)}</p>`:'');fit(el,fs,!keep);
+    if(end)el.scrollTop=el.scrollHeight;
+  }
+  function draw(only){
+    for(const el of document.querySelectorAll('[data-sp]')){const c=el.dataset.sp;if(only&&only!==c)continue;fill(el,items.filter(i=>i.tr[c]&&showing(i)).map(i=>({x:i.tr[c],d:i.d&&i.d.length,k:c+'|'+i.id})),itv[c])}
+    if(!only&&!hk)fill($('spKoT'),items.filter(showing).map(i=>({x:i.ko,d:i.d&&i.d.length})),itKo);
+  }
+  bc.onmessage=({data:m})=>{
+    hostAt=Date.now();
+    if(m.t==='pal'){paint(String(m.c||''));return}
+    if(m.t==='st'){lnk=m.link;gen=m.g;$('spSt').textContent=`근로자 ${m.n}명 · 폰 마이크 ${m.mic?'연결됨':'꺼짐'}`;if(m.items){const old=new Map(items.map(i=>[i.id,i.at]));items=m.items.map(i=>({...i,at:old.get(i.id)||0}));for(const i of items)for(const c in i.tr)if(i.tr[c])last[c]=i;draw()}}
+    else if(m.t==='new'){gen=m.g;itKo='';items.push({id:m.id,ko:m.ko,d:m.d,tr:{},at:Date.now()});if(items.length>40)items.shift();draw()}
+    else if(m.t==='tr'){const i=items.find(x=>x.id===m.id);if(i){i.tr[m.c]=m.v||'(번역 실패)';if(i.at)i.at=Date.now();if(m.v)last[m.c]=i;if(i===items[items.length-1])itv[m.c]='';draw(m.c)}}
+    else if(m.t==='int'){itKo=m.ko;if(!m.ko)for(const c in itv)itv[c]='';draw()}
+    else if(m.t==='itr'&&m.g===gen&&itKo){itv[m.c]=m.v;draw(m.c)}
+  };
+  setInterval(()=>{hi();if(Date.now()-hostAt>25e3)$('spSt').textContent='관리자 화면이 꺼져 있습니다'},10e3);
+  addEventListener('pagehide',()=>bc.postMessage({t:'bye'}));
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sk]');if(b)sk(b)}); // 화면이 계속 새로 그려져 누르는 순간 처리
+  const sk=b=>{const [c,id]=b.dataset.sk.split('|');say1(c,id&&items.find(i=>i.id===id))};
+  const chips=()=>{$('spKeep').innerHTML=[10,20,30,0].map(n=>`<button class="chip" type="button" data-kp="${n}" aria-pressed="${n===keep}">${n?n+'초 뒤':'지우지 않음'}</button>`).join('');$('spChips').innerHTML=LANGS.map(l=>`<button class="chip" type="button" data-sc="${l.c}" aria-pressed="${ls.includes(l.c)}">${l.ko} · ${esc(l.n)}</button>`).join('')};
+  let sureX=0;const big=v=>{document.title='실시간 번역 창'+(v?' 설정':'')}; // PC 프로그램이 제목을 보고 창을 키움
+  $('spF').addEventListener('submit',e=>{e.preventDefault();const x=$('spTx').value.trim();if(x)bc.postMessage({t:'say',x});$('spTx').value=''});
+  function mic(){
+    if(!SR){$('spSt').textContent='이 브라우저는 음성 인식을 지원하지 않습니다';return}
+    if(recOn){recOn=false;rec.stop();return}
+    rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{if(speaking())return;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const x=r[0].transcript.trim();if(x)bc.postMessage({t:'say',x})}else it+=r[0].transcript}if(it)bc.postMessage({t:'int',x:it})};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='audio-capture'){recOn=false;$('spSt').textContent=e.error==='not-allowed'?'마이크 사용을 허용해 주세요':'PC에 마이크가 없습니다'}};
+    rec.onend=()=>{if(recOn){try{rec.start()}catch{}}else{$('spMic').classList.remove('on');$('spMic').lastChild.textContent='말하기'}};
+    recOn=true;rec.start();$('spMic').classList.add('on');$('spMic').lastChild.textContent='멈추기';
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sk){if(!e.detail)sk(b);return}
+    if(b.dataset.add){$('spLang').click();return}
+    if(b.dataset.kp){keep=+b.dataset.kp;st.set('spkeep',keep);chips();draw();return}
+    if(b.dataset.sc){
+      const c=b.dataset.sc;ls=ls.includes(c)?ls.filter(x=>x!==c):LANGS.map(l=>l.c).filter(x=>x===c||ls.includes(x));chips();
+      // 내려받아야 하는 언어는 누를 때 받아 둠 (브라우저가 클릭할 때만 허용)
+      if(ls.includes(c)&&'Translator' in self)Translator.create({sourceLanguage:'ko',targetLanguage:c}).then(()=>bc.postMessage({t:'dl',c}),()=>{});
+      return;
+    }
+    switch(b.id){
+      case 'spTy':{const o=$('spF').classList.toggle('hidden');b.setAttribute('aria-expanded',!o);if(!o)$('spTx').focus();break}
+      case 'spX':if(Date.now()-sureX>4000){sureX=Date.now();b.lastChild.textContent='한 번 더';setTimeout(()=>b.lastChild.textContent='닫기',4000);break}close();break;
+      case 'spLang':big(1);chips();$('spErr').textContent='';$('spPick').classList.remove('hidden');break;
+      case 'spOk':if(!ls.length){$('spErr').textContent='언어를 하나 이상 고르세요.';break}st.set('spl',ls);$('spPick').classList.add('hidden');big(0);boxes();hi(1);break;
+      case 'spDn':case 'spUp':fs=Math.min(60,Math.max(14,fs+(b.id==='spUp'?3:-3)));st.set('spfs3',fs);boxes();break;
+      case 'spMic':mic();break;
+      case 'spHk':hk=!hk;st.set('sphk',hk);boxes();break;
+      case 'spQ':big(1);$('spqr').innerHTML='';if(window.QRCode&&lnk)new QRCode($('spqr'),{text:lnk,width:640,height:640,correctLevel:QRCode.CorrectLevel.M});$('spQrBox').classList.remove('hidden');break;
+      case 'spQx':big(0);$('spQrBox').classList.add('hidden');break;
+    }
+  });
+  boxes();hi(1);
+}
+/* ================= 관리자 ================= */
+else if(!ROOM){
+  $('host').classList.remove('hidden');
+  // 현장 은어 → 번역이 잘 되는 쉬운 말. 일반 단어 속에 섞이기 쉬운 짧은 말(가다, 시다 등)은 일부러 뺌
+  const GL0=[['공구리','콘크리트'],['오함마','대형 해머'],['아시바','작업발판(비계)'],['반생','결속선'],['빠루','쇠지렛대'],['나라시','바닥 고르기'],['와꾸','거푸집 틀'],['기리바리','버팀보'],['단도리','작업 준비'],['시마이','작업 끝'],['함바','현장 식당'],['곰방','자재를 사람이 직접 나르기'],['바라시','해체'],['노가다','현장 작업'],['오사마리','마무리'],['데나오시','다시 작업'],['하스리','콘크리트 깨기'],['가꾸목','각목'],['덴죠','천장'],['뎃킹','데크 플레이트'],['도비','비계 작업자'],['뺑끼','페인트'],['데모도','보조 작업자'],['오야지','작업반장'],['야리끼리','정해진 양을 끝내면 퇴근'],['구루마','손수레'],['고데','흙손'],['메지','줄눈'],['사시낑','철근 연결'],['기레빠시','자투리'],['헤베','제곱미터'],['루베','세제곱미터'],['유도리','여유'],['자바라','주름관'],['앙카','앵커'],['데스리','난간'],['단까','들것'],['바이브레타','콘크리트 진동기'],['시노','철근 묶는 공구'],['안전고리','안전대 고리'],['개구부','바닥이나 벽에 뚫린 구멍'],['신호수','신호하는 사람'],['몸을 녹이고','몸을 따뜻하게 하고'],['TBM','작업 전 안전회의']];
+  const GLV=2;
+  const DW0='추락,낙하,협착,감전,화재,질식,붕괴,전도,끼임,깔림,접근금지,출입금지,안전대,개구부,크레인,신호수,인양,위험';
+  const QKO={ok:'이해했습니다',again:'다시 말해 주세요',ask:'질문이 있습니다',sick:'몸이 안 좋습니다'};
+  let room=st.get('room',null);if(!room){room=rid(10);st.set('room',room)}
+  let on=st.get('on',LANGS.filter(l=>l.on).map(l=>l.c));
+  let gl=st.get('gl',GL0);
+  if(st.get('glv',1)<GLV){const have=new Set(gl.map(g=>g[0]));for(const g of GL0)if(!have.has(g[0]))gl.push(g.slice());st.set('gl',gl);st.set('glv',GLV)} // 새 기본 용어를 기존 목록에 추가
+  let log=st.get('log',[]);
+  let qs=st.get('qs',[]);
+  const joined=new Map(); // worker -> {l, at}
+  const acks={};
+  let att=st.get('att',{}); // 참석자 명단 (worker -> {이름, 언어, 처음 접속 시각})        // msgId -> {lang:Set}
+  let unsub=null,rec=null,recOn=false,busy=false;
+  const topic=()=>'dtbm/'+room;
+  let hist=[];
+  const link=()=>location.origin+location.pathname+'?r='+room;
+  // 관리자 폰(무선 마이크): 별도 비밀 키로만 PC에 말을 보낼 수 있음
+  let mkey=st.get('mkey',null);if(!mkey){mkey=rid(14);st.set('mkey',mkey)}
+  const mt=()=>topic()+'/m-'+mkey;
+  const mlink=()=>link()+'&m='+mkey;
+  let mAt=0,munsub=null;
+  const mOut=o=>pub(mt()+'/out',o).catch(()=>{});
+  function mDraw(){const ok=Date.now()-mAt<75e3;$('mSt').textContent=ok?'관리자 폰: 연결됨':'관리자 폰: 연결 안 됨';$('mSt').classList.toggle('on',ok)}
+  setInterval(mDraw,15e3);
+  function mQR(){$('mqr').innerHTML='';if(window.QRCode)new QRCode($('mqr'),{text:mlink(),width:320,height:320,correctLevel:QRCode.CorrectLevel.M});$('mqr').querySelectorAll('img,canvas').forEach(e=>{e.style.width='160px';e.style.height='160px'})}
+  // 화면 실시간 번역: PC 프로그램(화면번역)이 보낸 슬라이드 글자를 접속 언어로 번역해 돌려줌
+  let punsub=null,pAt=0,pSlide=null,pSent='',pShow=false;
+  const actLangs=()=>{const lim=Date.now()-75e3,s=new Set();for(const v of joined.values())if(v.at>lim)s.add(v.l);return LANGS.map(l=>l.c).filter(c=>s.has(c))};
+  function pDraw(){
+    const live=Date.now()-pAt<25e3;
+    $('pShow').classList.toggle('on',live);$('pTx').textContent=live?'화면 번역 중':'화면 실시간 번역';
+    $('pSt').classList.toggle('hidden',!live&&!$('pSt').dataset.w);
+    if(live)$('pSt').textContent=pShow?(pSlide?`슬라이드 ${pSlide.n} 번역 → ${actLangs().map(c=>L(c).ko).join(', ')||'접속한 근로자 없음'}`:'슬라이드 쇼 진행 중'):'PowerPoint 슬라이드 쇼를 시작하면 자막이 나옵니다';
+  }
+  setInterval(()=>{pDraw();if(pSlide&&Date.now()-pAt<25e3&&actLangs().join()!==pSent)pTrans()},5e3);
+  const pMemo=new Map(); // 슬라이드id|언어 -> 번역 약속 (같은 요청을 겹쳐 하지 않음)
+  async function pLines(s,c){
+    const k=s.id+'|'+c;
+    if(!pMemo.has(k)){
+      pMemo.set(k,(async()=>{
+        const src=s.lines.map(applyGl);
+        try{ // 한 번에 번역해서 줄로 나눔 (빠름)
+          const r=(await translate(src.join('\n'),'ko',c)).split('\n').map(x=>x.trim()).filter(Boolean);
+          if(r.length===src.length)return r;
+        }catch{}
+        return Promise.all(src.map(x=>translate(x,'ko',c).catch(()=>x)));
+      })().catch(e=>{pMemo.delete(k);throw e}));
+      if(pMemo.size>200)pMemo.delete(pMemo.keys().next().value);
+    }
+    return pMemo.get(k);
+  }
+  async function pTrans(){
+    const s=pSlide;if(!s)return;
+    const ls=actLangs();pSent=ls.join();
+    pOut({t:'langs',id:s.id,langs:ls.map(c=>({c,n:L(c).n,ko:L(c).ko}))});
+    await Promise.all(ls.map(async c=>{
+      try{const lines=await pLines(s,c);if(pSlide&&pSlide.id===s.id)pOut({t:'tr',id:s.id,l:c,lines})}catch{}
+    }));
+  }
+  const pOut=o=>pub(mt()+'/pptx',o).catch(()=>{});
+  let pal='';
+  function pOn(m){
+    if(m.t==='pal'||m.pal){pal=String(m.c||m.pal);sp({t:'pal',c:pal});if(m.t==='pal')return}
+    pAt=Date.now();delete $('pSt').dataset.w;
+    if(m.t==='ping'||m.t==='hello'){pShow=!!m.show;if(!m.show)pSlide=null;else if(m.id&&(!pSlide||pSlide.id!==m.id)&&m.lines){pSlide={id:m.id,n:m.n,lines:m.lines.slice(0,45).map(x=>String(x).slice(0,300))};pTrans()}}
+    else if(m.t==='slide'){pShow=true;if(pSlide&&pSlide.id===m.id){pTrans();pDraw();return}pSlide={id:m.id,n:m.n,lines:(m.lines||[]).slice(0,45).map(x=>String(x).slice(0,300))};pTrans()}
+    else if(m.t==='want'&&pSlide){pTrans()}
+    else if(m.t==='bye'){pAt=0;pSlide=null}
+    pDraw();
+  }
+  // 화면 분할 번역 창과 주고받기
+  const bc=new BroadcastChannel('qtr-split');
+  let spAt=0,spL=[],gen=0;const lv={},lvBusy={};
+  const spOn=()=>Date.now()-spAt<75e3;
+  const sp=o=>{if(spOn())bc.postMessage(o)};
+  bc.onmessage=async({data:m})=>{
+    if(m.t==='bye'){spAt=0;return}
+    if(m.t==='dl'){trAvail.delete('ko>'+m.c);trCache.delete('ko>'+m.c);return}
+    if(m.t==='spk'){if(m.on)spkAt=Date.now();return}
+    if(m.t==='say'){send(m.x);return}
+    if(m.t==='int'){live(m.x);return}
+    if(m.t!=='hi')return;
+    spAt=Date.now();spL=(m.langs||[]).filter(L);
+    if(spL.some(c=>!on.includes(c))){on=LANGS.map(l=>l.c).filter(c=>spL.includes(c)||on.includes(c));st.set('on',on);drawChips()}
+    sp({t:'st',link:link(),g:gen,n:[...joined.values()].filter(v=>v.at>Date.now()-75e3).length,mic:Date.now()-mAt<75e3,items:m.first?hist.map(h=>({id:h.id,ko:h.ko,d:h.d,tr:{...h.tr}})):null});
+    if(m.first&&pal)sp({t:'pal',c:pal});
+    if(m.first)for(const h of hist.slice(-5))for(const c of spL)if(!h.tr[c])translate(applyGl(h.ko),'ko',c).then(v=>{h.tr[c]=v;sp({t:'tr',id:h.id,c,v})},()=>{});
+  };
+  // 말하는 도중 미리 번역: 하루 한도가 없는 브라우저 내장 번역만 씀
+  function live(x){
+    x=String(x||'').slice(0,600);if(!spOn())return;
+    sp({t:'int',ko:x});if(!x)return;
+    for(const c of spL){lv[c]=x;if(!lvBusy[c]){lvBusy[c]=true;(async()=>{try{while(lv[c]){const s=lv[c],g=gen;lv[c]='';const v=await trChrome(applyGl(s),'ko',c);sp({t:'itr',c,v,g})}}catch{}lvBusy[c]=false})()}}
+  }
+  // 모바일 앱의 번역 요청: 이 PC의 브라우저 번역으로 처리해 돌려줌
+  async function appTr(m){
+    const x=applyGl(String(m.x||'').slice(0,600)),tr={};
+    await Promise.all((m.ls||[]).filter(L).slice(0,11).map(async c=>{try{tr[c]=m.live?await trChrome(x,'ko',c):await translate(x,'ko',c)}catch{}}));
+    mOut({t:'trr',id:m.id,tr});
+  }
+  let intK=0,spkAt=0;setInterval(()=>{if(speaking())spkAt=Date.now()},300);
+  function mConnect(){
+    if(punsub)punsub();punsub=sub(mt()+'/ppt',pOn);
+    if(munsub)munsub();
+    munsub=sub(mt()+'/in',m=>{
+      if(m.t==='aph'){mOut({t:'aps'});return}
+      if(m.t==='trq'){appTr(m);return}
+      mAt=Date.now();mDraw();
+      if(m.t==='spk'){const h=hist.find(x=>x.id===m.i);if(h&&h.tr[m.l]&&L(m.l)){spkAt=Date.now();speak(h.tr[m.l],L(m.l).sr)}return}
+      if((m.t==='int'||m.t==='say')&&!m.c&&(speaking()||Date.now()-spkAt<1200)){if(m.t==='say')mOut({t:'drop',k:m.k});return} // 스피커 소리가 폰 마이크로 들어온 것
+      if(m.t==='int'){if((m.k||0)>intK||m.k<intK-60e3){intK=m.k;live(m.x)}return}
+      if(m.t==='say'){intK=Math.max(intK,m.k||0);send(String(m.x||''),m.k)}
+      if(m.t==='hi'||m.t==='say'){mOut({t:'st',pre:preTxt,n:[...joined.values()].filter(v=>v.at>Date.now()-75e3).length,qs:qs.slice(-10),log:log.slice(-10).map(e=>({id:e.id,t:e.t,ko:e.ko,tr:hist.find(h=>h.id===e.id)?.tr}))})}
+    });
+  }
+  $('dwords').value=st.get('dw',DW0);
+  $('fs').value=st.get('fs','26px');
+
+  function drawQR(){
+    $('qr').innerHTML='';
+    $('url').textContent=link();
+    if(window.QRCode)new QRCode($('qr'),{text:link(),width:440,height:440,correctLevel:QRCode.CorrectLevel.M});
+    else $('qr').textContent='QR 라이브러리를 불러오지 못했습니다. 위 주소를 직접 알려 주세요.';
+  }
+  function drawChips(){
+    $('chips').innerHTML=LANGS.map(l=>`<button class="chip" type="button" data-c="${l.c}" aria-pressed="${on.includes(l.c)}">${l.ko}</button>`).join('');
+  }
+  function drawJoined(){ // 75초 안에 신호를 보낸 근로자만 셈
+    const lim=Date.now()-75e3,cnt={};
+    const nm={};
+    for(const [w,v] of joined)if(v.at>lim){cnt[v.l]=(cnt[v.l]||0)+1;(nm[v.l]??=[]).push(v.n||'이름 없음')}else joined.delete(w);
+    const e=Object.entries(cnt);
+    $('joined').innerHTML=e.length?'<span class="muted" style="border:0">지금 접속</span>'+e.map(([c,n])=>`<span title="${esc(nm[c].join(', '))}">${esc(L(c)?.ko||c)} ${n}명</span>`).join('')+`<p class="jn">${esc(Object.values(nm).flat().join(', '))}</p>`:'<span class="muted" style="border:0">지금 접속한 근로자가 없습니다</span>';
+  }
+  setInterval(()=>{drawJoined();if($('qn').textContent)drawQs()},15e3);
+  if(st.get('prev',1)<2){st.set('pre',PRE0);st.set('prev',2)} // 문장 기본값 갱신(1회)
+  let preTxt=st.get('pre',PRE0),PRE=[];
+  function drawPresets(){const r=preHTML(parsePre(preTxt),'data-p');$('presets').innerHTML=r.html;PRE=r.flat;$('preTx').value=preTxt}
+  function drawGl(){$('gl').innerHTML=gl.map((g,i)=>`<div class="gl"><input data-g="${i}" data-k="0" value="${esc(g[0])}" aria-label="현장 말"><input data-g="${i}" data-k="1" value="${esc(g[1])}" aria-label="바꿀 말"><button class="btn" type="button" data-del="${i}" aria-label="삭제">×</button></div>`).join('')}
+  function ackTx(id){
+    const a=acks[id];if(!a)return '';
+    const n=Object.values(a).reduce((s,x)=>s+x.size,0);
+    return n?` · 이해 확인 ${n}명 (`+Object.entries(a).map(([c,s])=>`${L(c)?.ko||c}: ${[...s.values()].map(x=>x||'이름 없음').join(', ')}`).join(' / ')+')':'';
+  }
+  function drawLog(){
+    $('log').innerHTML=log.length?log.slice().reverse().map(e=>`<div><time>${esc(e.t)}</time>${esc(e.ko)}<span class="muted">${e.d&&e.d.length?' · 위험: '+esc(e.d.join(', ')):''}${e.ack?' · 확인 요청':''}${esc(ackTx(e.id))}</span></div>`).join(''):'<div class="muted">보낸 말이 시간순으로 쌓입니다.</div>';
+  }
+  let qsNewId=null;
+  function drawQs(){
+    const n=qs.filter(q=>q.at&&Date.now()-q.at<10*60e3).length; // 최근 10분 질문 수
+    $('qn').textContent=n?String(n):'';
+    $('qs').innerHTML=qs.length?qs.slice().reverse().map(q=>`<div class="${q.u?'u':''}${q.id===qsNewId?' new':''}"><time>${esc(q.t)}</time><span class="muted">${esc(L(q.l)?.ko||q.l)}${q.n?' · '+esc(q.n):''}</span><b>${esc(q.ko)}</b>${q.o?`<span class="muted">원문: ${esc(q.o)}</span>`:''}</div>`).join(''):'<div class="muted">근로자가 보낸 질문이 한국어로 표시됩니다.</div>';
+  }
+  let cur=null;
+  function drawCur(){
+    $('grid').style.setProperty('--fs',$('fs').value);
+    if(!cur){$('grid').innerHTML='';return}
+    $('curKo').textContent=cur.ko;
+    $('warn').classList.toggle('hidden',!cur.d.length);
+    $('warn').innerHTML=cur.d.length?WARN+' 위험 주의: '+esc(cur.d.join(', ')):'';
+    $('curMeta').textContent=(cur.k2!==cur.ko?'번역용 문장: '+cur.k2+' · ':'')+cur.t+(cur.left>0?` · ${cur.left}개 언어 남음`:' 전송 완료');
+    const langs=on.filter(c=>c in cur.tr).concat(on.filter(c=>!(c in cur.tr)));
+    $('grid').innerHTML=langs.map(c=>{
+      const has=c in cur.tr,v=cur.tr[c];
+      return `<div class="lg${cur.d.length?' d':''}"><h4><span>${L(c).ko} <small>${esc(L(c).n)}</small></span><small>${esc(has?engUsed[c]||'':'')}</small></h4><p lang="${c}"${has?'':' style="color:var(--sub);font-weight:400;font-size:18px"'}>${has?esc(v||'번역 실패'):'…'}</p>${has&&v?`<div class="bk">${cur.bk[c]?'역번역: '+esc(cur.bk[c]):`<button type="button" data-bk="${c}">역번역으로 확인</button>`}</div>`:''}</div>`;
+    }).join('');
+  }
+  function err(m){$('err').textContent=m||''}
+
+  function connect(){
+    if(unsub)unsub();
+    joined.clear();
+    drawJoined();
+    hist=[];
+    unsub=sub(topic()+'/q',m=>{
+      if(m.t==='bye'){joined.delete(m.w);drawJoined()}
+      else if(m.t==='hi'&&L(m.l)){joined.set(m.w,{l:m.l,at:Date.now(),n:String(m.n||'').slice(0,20)});if(m.n){att[m.w]={n:String(m.n).slice(0,20),l:m.l,t:att[m.w]?.t||now()};st.set('att',att)}drawJoined();if(!on.includes(m.l)){on=LANGS.map(l=>l.c).filter(c=>c===m.l||on.includes(c));st.set('on',on);drawChips()}}
+      else if(m.t==='ack'){((acks[m.id]??={})[m.l]??=new Map()).set(m.w,String(m.n||'').slice(0,20));drawLog()}
+      else if(m.t==='ask')onAsk(m);
+    });
+    pub(topic()+'/say',{t:'start',ts:Date.now()}).catch(()=>{});
+  }
+  onUp.push(()=>pub(topic()+'/say',{t:'start',ts:Date.now()}).catch(()=>{}));
+  async function onAsk(m){
+    if(m.ts&&Date.now()-m.ts>3*3600e3)return;
+    if(qs.some(q=>q.id===m.id))return;
+    let ko,o='';
+    if(m.q&&QKO[m.q])ko=QKO[m.q];
+    else{o=String(m.x||'').slice(0,400);try{ko=await translate(o,m.l,'ko')}catch{ko='(번역 실패) '+o}}
+    const q={id:m.id,t:now(),at:Date.now(),l:m.l,n:String(m.n||'').slice(0,20),ko,o,u:m.q==='sick'};qsNewId=m.id;
+    qs.push(q);mOut({t:'q',q});
+    if(qs.length>300)qs=qs.slice(-300);
+    st.set('qs',qs);drawQs();setTimeout(()=>{qsNewId=null},3000);
+  }
+
+  function applyGl(t){
+    let r=t;
+    for(const [a,b] of gl.slice().sort((x,y)=>y[0].length-x[0].length))if(a&&b)r=r.split(a).join(b); // 긴 말부터 바꿈
+    return r;
+  }
+  // 문장마다 따로 처리(앞 문장이 번역 중이어도 다음 문장을 버리지 않음).
+  // 언어별로 번역이 끝나는 대로 바로 근로자 폰에 보냄.
+  async function send(text,key){
+    text=(text||'').trim().slice(0,600);
+    if(!text)return;
+    if(!on.length){err('번역할 언어를 하나 이상 켜 주세요.');return}
+    err('');
+    const k2=applyGl(text);
+    const dw=$('dwords').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const d=dw.filter(w=>text.includes(w)||k2.includes(w));
+    const id=rid(8),ts=Date.now();
+    const ack=$('askAck').checked||d.length>0;
+    const me={id,ko:text,k2,d,tr:{},bk:{},left:on.length,t:now()};
+    cur=me;drawCur();gen++;for(const c in lv)lv[c]='';sp({t:'new',id,ko:text,d,g:gen});
+    if($('src').value.trim()===text)$('src').value='';
+    log.push({id,t:now(),ko:text,d,ack});if(log.length>500)log=log.slice(-500);st.set('log',log);drawLog();
+    let sentFail=false;
+    await Promise.all(on.map(async c=>{
+      let v='';
+      try{v=await translate(k2,'ko',c)}catch{}
+      me.tr[c]=v;me.left--;sp({t:'tr',id,c,v});
+      if(cur===me)drawCur();
+      if(v)try{await pub(topic()+'/say',{t:'say',id,ko:text,d,ack,ts,tr:{[c]:v}})}catch{sentFail=true}
+    }));
+    hist=hist.filter(h=>h.id!==id).concat({t:'say',id,ko:text,d,ack,ts,tr:me.tr}).sort((a,b)=>a.ts-b.ts).slice(-15);
+    pub(topic()+'/hist',{t:'hist',items:hist},true).catch(()=>{}); // 늦게 들어온 근로자용
+    const failed=on.filter(c=>!me.tr[c]).map(c=>L(c).ko);
+    if(sentFail)err('전송 실패: 전달 서버에 연결되지 않았습니다. 인터넷 연결을 확인하고 잠시 뒤 다시 보내 주세요.');
+    else if(failed.length)err('번역 실패: '+failed.join(', ')+(engUsed.quota?' (예비 번역 하루 한도 초과. PC Chrome을 최신으로 업데이트해 주세요)':''));
+    if(cur===me)drawCur();
+    mOut({t:'sent',e:{id,k:key,tr:me.tr,t:me.t,ko:text,ok:on.length-failed.length,all:on.length}});
+    // (번역 엔진 표시는 각 언어 카드 오른쪽 위에 나옴)
+  }
+
+  function micToggle(){
+    if(!SR){err('이 브라우저는 음성 인식을 지원하지 않습니다. Chrome이나 Edge를 쓰거나 글자로 입력해 주세요.');return}
+    if(recOn){recOn=false;rec&&rec.stop();return}
+    rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{
+      let interim='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const r=e.results[i];
+        if(r.isFinal){const t=r[0].transcript.trim();if(!t)continue;if($('auto').checked)send(t);else $('src').value=($('src').value+' '+t).trim()}
+        else interim+=r[0].transcript;
+      }
+      $('live').textContent=interim;
+    };
+    rec.onerror=e=>{if(e.error==='not-allowed'){recOn=false;err('마이크 사용이 막혀 있습니다. 주소창 왼쪽 자물쇠에서 마이크를 허용해 주세요.')}};
+    rec.onend=()=>{if(recOn){try{rec.start()}catch{}}else{$('mic').classList.remove('on');$('micTx').textContent='말하기';$('live').textContent=''}};
+    recOn=true;rec.start();$('mic').classList.add('on');$('micTx').textContent='멈추기';
+  }
+
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.c){const c=b.dataset.c;on=on.includes(c)?on.filter(x=>x!==c):LANGS.map(l=>l.c).filter(x=>x===c||on.includes(x));st.set('on',on);drawChips();return}
+    if(b.dataset.p){send(PRE[+b.dataset.p]);return}
+    if(b.dataset.del){gl.splice(+b.dataset.del,1);st.set('gl',gl);drawGl();return}
+    if(b.dataset.bk){const c=b.dataset.bk;b.textContent='확인 중…';try{cur.bk[c]=await translate(cur.tr[c],c,'ko')}catch{cur.bk[c]='역번역 실패'}drawCur();return}
+    switch(b.id){
+      case 'send':send($('src').value);break;
+      case 'mic':micToggle();break;
+      case 'newRoom':
+        if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 QR이 바뀝니다';setTimeout(()=>{delete b.dataset.sure;b.textContent='새 방 만들기'},4000);break}
+        room=rid(10);st.set('room',room);mkey=rid(14);st.set('mkey',mkey);drawQR();mQR();connect();mConnect();b.textContent='새 방 만들기';delete b.dataset.sure;break;
+      case 'pShow':{
+        location.href='tbmtr://'+room+'/'+mkey; // PC 프로그램 실행 (처음 한 번은 Chrome이 열지 물어봄)
+        $('pSt').dataset.w=1;$('pSt').classList.remove('hidden');$('pSt').textContent='화면 번역 프로그램을 여는 중…';
+        setTimeout(()=>{if(Date.now()-pAt>15e3&&$('pSt').dataset.w){$('pSt').textContent='화면 번역 프로그램이 응답하지 않습니다. 이 PC에 프로그램이 설치되어 있는지 확인하세요.'}},12e3);
+        break}
+      case 'spShow':{
+        // 번역 창을 먼저 열어야 함: 클릭 한 번에 하나만 허용돼서 프로그램을 먼저 부르면 창이 막힘
+        const o=window.open(location.pathname+'?v=split','qtrsplit',`popup,width=${screen.availWidth},height=${Math.round(screen.availHeight*.22)},left=${screen.availLeft||0},top=${screen.availTop||0}`);
+        if(!o){err('번역 창이 막혔습니다. 주소창 오른쪽 아이콘에서 이 사이트의 팝업을 「항상 허용」한 뒤 다시 누르세요.');break}
+        location.href='tbmtr://'+room+'/'+mkey; // PPT를 띠 아래에 맞춰 주는 PC 프로그램
+        break}
+      case 'mShow':{const open=$('mBox').classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);if(open){mQR();mDraw()}break}
+      case 'mReset':
+        if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 예전 마이크 QR이 끊깁니다';setTimeout(()=>{delete b.dataset.sure;b.textContent='마이크 QR 바꾸기'},4000);break}
+        mkey=rid(14);st.set('mkey',mkey);mAt=0;mDraw();mQR();mConnect();delete b.dataset.sure;b.textContent='마이크 QR 바꾸기';break;
+      case 'copyUrl':navigator.clipboard.writeText(link()).then(()=>b.textContent='복사됨',()=>{});break;
+      case 'glAdd':gl.push(['','']);drawGl();$('gl').lastElementChild.querySelector('input').focus();break;
+      case 'glReset':gl=GL0.map(g=>g.slice());st.set('gl',gl);drawGl();break;
+      case 'preReset':preTxt=PRE0;st.set('pre',preTxt);drawPresets();mOut({t:'pre',pre:preTxt});break;
+      case 'copyLog':{
+        const al=Object.values(att);
+        const t=(al.length?`[참석자 ${al.length}명]\n`+al.map(a=>`${a.n} (${L(a.l)?.ko||a.l}, ${a.t} 접속)`).join('\n')+'\n\n[보낸 말]\n':'')+log.map(e=>`[${e.t}] ${e.ko}${e.d&&e.d.length?' (위험: '+e.d.join(', ')+')':''}${ackTx(e.id)}`).join('\n')+(qs.length?'\n\n[근로자 질문]\n'+qs.map(q=>`[${q.t}] ${L(q.l)?.ko||q.l}${q.n?' '+q.n:''}: ${q.ko}${q.o?' / 원문: '+q.o:''}`).join('\n'):'');
+        navigator.clipboard.writeText(t).then(()=>$('copied').textContent='복사했습니다',()=>$('copied').textContent='복사 실패');break}
+      case 'clearLog':
+        if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 지웁니다';break}
+        log=[];qs=[];att={};st.set('log',log);st.set('qs',qs);st.set('att',att);drawLog();drawQs();delete b.dataset.sure;b.textContent='기록 지우기';break;
+    }
+  });
+  $('gl').addEventListener('input',e=>{const i=e.target.dataset.g;if(i==null)return;gl[+i][+e.target.dataset.k]=e.target.value;st.set('gl',gl)});
+  $('src').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send($('src').value)}});
+  $('dwords').addEventListener('input',()=>st.set('dw',$('dwords').value));
+  let preT=0;$('preTx').addEventListener('input',()=>{preTxt=$('preTx').value;st.set('pre',preTxt);const r=preHTML(parsePre(preTxt),'data-p');$('presets').innerHTML=r.html;PRE=r.flat;clearTimeout(preT);preT=setTimeout(()=>mOut({t:'pre',pre:preTxt}),1500)});
+  $('fs').addEventListener('change',()=>{st.set('fs',$('fs').value);drawCur()});
+
+  // 크롬 내장 번역기를 미리 준비 (준비되면 언어당 0.1초 정도)
+  const warm=()=>{for(const c of on){trChrome('안전','ko',c).catch(()=>{});trChrome('ok',c,'ko').catch(()=>{})}};
+  warm();addEventListener('pointerdown',warm,{once:true});
+  busStart();drawQR();drawChips();drawPresets();drawGl();drawLog();drawQs();drawJoined();connect();mConnect();
+  if(!SR)$('mic').title='Chrome/Edge에서만 음성 인식 가능';
+}
+
+/* ================= 관리자 폰 (무선 마이크) ================= */
+else if(MKEY){
+  $('mgr').classList.remove('hidden');
+  $('ttl').textContent='관리자 마이크';document.body.classList.add('g');
+  const base='dtbm/'+ROOM+'/m-'+MKEY;
+  let pcAt=0,rec=null,recOn=false,wake=null,glog=[],gqs=[];
+  const say=(x,c)=>{x=(x||'').trim();if(!x)return;const k=Date.now();pub(base+'/in',{t:'say',k,c:c?1:0,x:x.slice(0,600)}).then(()=>{glog.unshift({k,t:now(),ko:x,ok:-1});gdraw()}).catch(()=>{$('gSt').textContent='전송 실패: 인터넷 연결을 확인하세요'})};
+  function gdraw(){
+    const pcOk=Date.now()-pcAt<45e3;
+    $('gSt').textContent=pcOk?`PC 연결됨 · 근로자 ${gN}명 접속`:'PC 응답 없음: 교육장 PC에서 관리자 화면이 켜져 있는지 확인하세요';
+    $('gSt').classList.toggle('bad',!pcOk);
+    $('glog').innerHTML=glog.length?glog.slice(0,10).map(e=>`<div><time>${esc(e.t)}</time>${esc(e.ko)} <span class="muted">${e.old?'':e.ok<0?'· 번역 중':`· ${e.ok}/${e.all}개 언어 전송`}</span>${e.id&&e.tr?`<div class="sks">${Object.keys(e.tr).filter(c=>e.tr[c]&&L(c)).map(c=>`<button type="button" data-sk="${esc(e.id)}|${c}">${SPK} ${L(c).ko}</button>`).join('')}</div>`:''}</div>`).join(''):'<div class="muted">아직 보낸 말이 없습니다.</div>';
+    $('gqs').innerHTML=gqs.length?gqs.slice(0,30).map(q=>`<div class="${q.u?'u':''}"><time>${esc(q.t)}</time><span class="muted">${esc(L(q.l)?.ko||q.l)}${q.n?' · '+esc(q.n):''}</span><b>${esc(q.ko)}</b></div>`).join(''):'<div class="muted">근로자가 보낸 질문이 여기에 뜹니다.</div>';
+  }
+  let gN=0;
+  sub(base+'/out',m=>{
+    pcAt=Date.now();
+    if(m.pre)drawG(m.pre);
+    if(m.t==='st'){gN=m.n||0;gqs=(m.qs||[]).slice().reverse();if(!glog.length)glog=(m.log||[]).slice().reverse().map(e=>({...e,ok:0,all:0,old:1}))}
+    if(m.t==='q'){gqs=[m.q,...gqs.filter(x=>x.id!==m.q.id)];}
+    if(m.t==='drop')glog=glog.filter(x=>x.k!==m.k||x.id); // 스피커 소리가 들어온 것이라 PC가 버림
+    if(m.t==='sent'){$('glive').textContent=`보냄: ${m.e.ko} (${m.e.ok}/${m.e.all}개 언어)`;const e=glog.find(x=>x.ok<0&&(m.e.k?x.k===m.e.k:x.ko===m.e.ko));if(e)Object.assign(e,m.e);else if(!glog.some(x=>x.id&&x.id===m.e.id)) glog.unshift(m.e)}
+    gdraw();
+  });
+  const ping=()=>pub(base+'/in',{t:'hi'}).catch(()=>{});
+  onUp.push(ping);setInterval(()=>{ping();gdraw()},20e3);
+  busStart();
+  let GP=[],itAt=0;
+  $('gapp').href='app/?r='+encodeURIComponent(ROOM)+'&m='+encodeURIComponent(MKEY);
+  function drawG(t){const r=preHTML(parsePre(t),'data-gp');$('gpre').innerHTML=r.html;GP=r.flat}
+  drawG(PRE0);
+  function gmic(){
+    if(!SR){$('glive').textContent='이 휴대폰 브라우저는 음성 인식을 지원하지 않습니다. Chrome(안드로이드)이나 Safari(아이폰)로 열어 주세요.';return}
+    if(recOn){recOn=false;rec&&rec.stop();return}
+    rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)say(r[0].transcript);else it+=r[0].transcript}$('glive').textContent=it;if(it&&Date.now()-itAt>400){itAt=Date.now();pub(base+'/in',{t:'int',k:itAt,x:it.slice(0,600)}).catch(()=>{})}};
+    rec.onerror=e=>{if(e.error==='not-allowed'){recOn=false;$('glive').textContent='마이크 권한이 막혀 있습니다. 브라우저 설정에서 마이크를 허용해 주세요.'}};
+    rec.onend=()=>{if(recOn){try{rec.start()}catch{}}else{$('gmic').classList.remove('on');$('gmicTx').textContent='눌러서 말하기';$('glive').textContent=''}};
+    recOn=true;try{rec.start()}catch{}
+    $('gmic').classList.add('on');$('gmicTx').textContent='듣는 중 · 누르면 멈춤';
+    navigator.wakeLock?.request('screen').then(w=>wake=w).catch(()=>{});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sk){const [i,l]=b.dataset.sk.split('|');pub(base+'/in',{t:'spk',k:Date.now(),i,l}).catch(()=>{$('gSt').textContent='전송 실패: 인터넷 연결을 확인하세요'});return}
+    if(b.dataset.gp){say(GP[+b.dataset.gp],1);b.style.background='#fff';b.style.color='#152C7D';setTimeout(()=>{b.style.background='';b.style.color=''},600);return}
+    if(b.id==='gmic')gmic();
+    if(b.id==='gsend'){say($('gtx').value,1);$('gtx').value=''}
+  });
+  $('gtx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();say($('gtx').value,1);$('gtx').value=''}});
+  gdraw();
+}
+
+/* ================= 근로자 ================= */
+else{
+  document.body.classList.add('w');
+  $('worker').classList.remove('hidden');
+  const topic='dtbm/'+ROOM;
+  busStart();
+  const hi=()=>{if(lang&&!$('feed').classList.contains('hidden'))pub(topic+'/q',{t:'hi',l:lang,w:me,n:wn}).catch(()=>{})};
+  onUp.push(hi);
+  setInterval(()=>{if(document.visibilityState==='visible')hi()},30e3); // 30초마다 "접속 중" 신호
+  addEventListener('pagehide',()=>{try{pub(topic+'/q',{t:'bye',w:me})}catch{}});
+  const me=st.get('me',null)||rid(8);st.set('me',me);
+  let lang=st.get('lang',null);
+  let wn=st.get('wname','');
+  const msgs=new Map();
+  let wake=null,rec=null,recOn=false,unsub=null;
+  const UI_EN={title:'Real-time interpreter',wait:'Connected. Waiting for the manager to speak…',ok:'I understand',again:'Say again',sick:'I feel sick',ask:'I have a question',listen:'Listen',danger:'DANGER',type:'Type your question',sent:'Sent',auto:'Auto read',change:'Language',name:'Enter your name',start:'Start',confirm:'Please tap “I understand”'};
+  let UI={...UI_EN};
+
+  $('langs').innerHTML=LANGS.map(l=>`<button type="button" data-l="${l.c}">${esc(l.n)}<small>${l.ko}</small></button>`).join('');
+
+  // 근로자 화면 버튼 글자 (자동 번역이 어색해서 직접 지정). 순서: 제목, 대기, 이해, 다시, 아픔, 질문, 듣기, 위험, 입력, 보냄, 자동읽기, 언어
+  const UK=['title','wait','ok','again','sick','ask','listen','danger','type','sent','auto','change','name','start'];
+  const UI_T={
+    vi:['Phiên dịch trực tiếp','Đã kết nối. Đang chờ quản lý nói…','Tôi hiểu','Xin nói lại','Tôi thấy không khỏe','Tôi có câu hỏi','Nghe','NGUY HIỂM','Nhập câu hỏi','Đã gửi','Tự động đọc','Ngôn ngữ','Nhập tên của bạn','Bắt đầu'],
+    zh:['实时翻译','已连接，等待管理人员讲话…','我明白了','请再说一遍','我身体不舒服','我有问题','收听','危险','输入您的问题','已发送','自动朗读','语言','请输入您的名字','开始'],
+    uz:['Jonli tarjima','Ulandi. Rahbar gapirishini kuting…','Tushundim','Iltimos, qaytaring','Mazam yoʻq','Savolim bor','Tinglash','XAVF','Savolingizni yozing','Yuborildi','Avto oʻqish','Til','Ismingizni yozing','Boshlash'],
+    ru:['Синхронный перевод','Подключено. Ждём, когда заговорит руководитель…','Понятно','Повторите, пожалуйста','Мне плохо','У меня вопрос','Слушать','ОПАСНО','Напишите вопрос','Отправлено','Читать вслух','Язык','Введите своё имя','Начать'],
+    th:['ล่ามแปลสด','เชื่อมต่อแล้ว รอหัวหน้างานพูด…','เข้าใจแล้ว','กรุณาพูดอีกครั้ง','ฉันรู้สึกไม่สบาย','ฉันมีคำถาม','ฟัง','อันตราย','พิมพ์คำถาม','ส่งแล้ว','อ่านอัตโนมัติ','ภาษา','กรอกชื่อของคุณ','เริ่ม'],
+    km:['បកប្រែផ្ទាល់','បានភ្ជាប់។ កំពុងរង់ចាំអ្នកគ្រប់គ្រងនិយាយ…','ខ្ញុំយល់ហើយ','សូមនិយាយម្តងទៀត','ខ្ញុំមិនស្រួលខ្លួន','ខ្ញុំមានសំណួរ','ស្តាប់','គ្រោះថ្នាក់','សរសេរសំណួរ','បានផ្ញើ','អានដោយស្វ័យប្រវត្តិ','ភាសា','សូមសរសេរឈ្មោះរបស់អ្នក','ចាប់ផ្តើម'],
+    ne:['प्रत्यक्ष अनुवाद','जोडियो। व्यवस्थापक बोल्ने प्रतीक्षा गर्दै…','मैले बुझें','फेरि भन्नुहोस्','मलाई सन्चो छैन','मेरो प्रश्न छ','सुन्नुहोस्','खतरा','प्रश्न लेख्नुहोस्','पठाइयो','स्वतः पढ्ने','भाषा','आफ्नो नाम लेख्नुहोस्','सुरु गर्नुहोस्'],
+    mn:['Шууд орчуулга','Холбогдлоо. Удирдагч ярихыг хүлээж байна…','Ойлголоо','Дахин хэлнэ үү','Миний бие муу байна','Надад асуулт байна','Сонсох','АЮУЛ','Асуултаа бичнэ үү','Илгээсэн','Автоматаар унших','Хэл','Нэрээ бичнэ үү','Эхлэх'],
+    id:['Penerjemah langsung','Terhubung. Menunggu manajer berbicara…','Saya mengerti','Tolong ulangi','Saya merasa sakit','Saya punya pertanyaan','Dengar','BAHAYA','Ketik pertanyaan','Terkirim','Baca otomatis','Bahasa','Tulis nama Anda','Mulai'],
+    my:['တိုက်ရိုက်ဘာသာပြန်','ချိတ်ဆက်ပြီးပါပြီ။ မန်နေဂျာ ပြောရန် စောင့်နေသည်…','နားလည်ပါပြီ','ထပ်ပြောပေးပါ','နေမကောင်းပါ','မေးစရာရှိပါတယ်','နားထောင်ရန်','အန္တရာယ်','မေးခွန်းရေးပါ','ပို့ပြီးပါပြီ','အလိုအလျောက်ဖတ်ရန်','ဘာသာစကား','သင့်နာမည်ကို ရေးပါ','စတင်ရန်']
+  };
+  async function loadUI(){
+    if(UI_T[lang]){UI={...UI_EN};UK.forEach((k,i)=>UI[k]=UI_T[lang][i]);applyUI();return}
+    UI={...UI_EN};
+    if(lang==='en'){applyUI();return}
+    const cached=st.get('ui-'+lang,null);
+    if(cached){UI={...UI_EN,...cached};applyUI();return}
+    applyUI();
+    try{
+      const keys=Object.keys(UI_EN);
+      const joined=keys.map(k=>UI_EN[k]).join('\n');
+      const out=await translate(joined,'en',lang);
+      const arr=out.split(/\n/);
+      if(arr.length===keys.length){const o={};keys.forEach((k,i)=>o[k]=arr[i].trim());UI={...UI_EN,...o};st.set('ui-'+lang,o)}
+      else{ // 줄이 섞이면 하나씩
+        const o={};
+        for(const k of keys){try{o[k]=await translate(UI_EN[k],'en',lang)}catch{}}
+        UI={...UI_EN,...o};st.set('ui-'+lang,o);
+      }
+    }catch{}
+    applyUI();
+  }
+  function applyUI(){
+    $('ttl').textContent=UI.title;
+    $('chg').textContent=(L(lang)?.n||'')+(wn?' · '+wn:'')+' ▾';
+    $('lAuto').textContent=UI.auto;
+    $('wtx').placeholder=UI.type;
+    $('wait')&&($('wait').textContent=UI.wait);
+    $('quick').innerHTML=['ok','ask','sick'].map(k=>`<button type="button" data-q="${k}">${esc(UI[k])}</button>`).join('');
+    drawMsgs();
+  }
+  function drawMsgs(){
+    const arr=[...msgs.values()].sort((a,b)=>b.ts-a.ts);
+    if(!arr.length){$('msgs').innerHTML=`<div class="empty" id="wait">${esc(UI.wait)}</div>`;return}
+    $('msgs').innerHTML=arr.map(m=>{
+      const tx=m.tr[lang];
+      const d=m.d&&m.d.length;
+      return `<div class="m${d?' d':''}">${d?`<div class="dg">${WARN}${esc(UI.danger)}</div>`:''}<time>${esc(m.time)}</time><p class="tx" lang="${lang}">${esc(tx||m.ko)}</p><p class="ko">한국어: ${esc(m.ko)}</p><div class="row"><button type="button" data-say="${m.id}">${SPK}${esc(UI.listen)}</button>${m.ack?`<button type="button" class="ack" data-ack="${m.id}" ${m.acked?'disabled':''}>${m.acked?'✓ '+esc(UI.sent):esc(UI.ok)}</button>`:''}</div></div>`;
+    }).join('');
+  }
+  function onMsg(m){
+    if(m.t==='start'){setTimeout(()=>pub(topic+'/q',{t:'hi',l:lang,w:me,n:wn}).catch(()=>{}),Math.random()*5000);return}
+    if(m.t==='hist'){(m.items||[]).forEach(onMsg);return}
+    if(m.t!=='say')return;
+    if(Date.now()-m.ts>3*3600e3)return;
+    const ex=msgs.get(m.id);
+    if(ex){
+      const had=!!ex.tr[lang];
+      Object.assign(ex.tr,m.tr);
+      if(!had&&ex.tr[lang]){drawMsgs();if(Date.now()-ex.ts<60e3&&$('autoplay').checked)speak(ex.tr[lang],L(lang).sr,true)}
+      return;
+    }
+    const d=new Date(m.ts),p=n=>String(n).padStart(2,'0');
+    const item={...m,time:`${p(d.getHours())}:${p(d.getMinutes())}`,acked:st.get('ack-'+m.id,false)};
+    msgs.set(m.id,item);
+    if(msgs.size>60){const old=[...msgs.values()].sort((a,b)=>a.ts-b.ts)[0];msgs.delete(old.id)}
+    drawMsgs();
+    const fresh=Date.now()-m.ts<60e3;
+    if(fresh){
+      if(m.d&&m.d.length&&navigator.vibrate)navigator.vibrate([300,120,300]);
+      if($('autoplay').checked&&m.tr[lang])speak(m.tr[lang],L(lang).sr,true);
+    }
+  }
+  async function start(){
+    $('pick').classList.add('hidden');$('feed').classList.remove('hidden');
+    try{wake=await navigator.wakeLock?.request('screen')}catch{}
+    loadUI();
+    if(!unsub){unsub=sub(topic+'/say',onMsg);sub(topic+'/hist',onMsg)}
+    pub(topic+'/q',{t:'hi',l:lang,w:me,n:wn}).catch(()=>{});
+  }
+  async function sendAsk(text,q){
+    const id=rid(8);
+    try{await pub(topic+'/q',q?{t:'ask',id,l:lang,w:me,n:wn,q,ts:Date.now()}:{t:'ask',id,l:lang,w:me,n:wn,x:text.slice(0,400),ts:Date.now()});$('wtx').value='';$('wtx').placeholder=UI.sent+' ✓'}
+    catch{$('wtx').placeholder='× retry'}
+  }
+  function wmic(){
+    if(!SR)return;
+    if(recOn){rec.stop();return}
+    rec=new SR();rec.lang=L(lang).sr;rec.interimResults=true;
+    rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$('wtx').value=t};
+    rec.onend=()=>{recOn=false;$('wmic').classList.remove('on')};
+    recOn=true;$('wmic').classList.add('on');rec.start();
+  }
+  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&!$('feed').classList.contains('hidden')){try{wake=await navigator.wakeLock?.request('screen')}catch{}}});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.l){lang=b.dataset.l;st.set('lang',lang);showName();return}
+    if(b.dataset.say){const m=msgs.get(b.dataset.say);if(m)speak(m.tr[lang]||m.ko,m.tr[lang]?L(lang).sr:'ko-KR');return}
+    if(b.dataset.ack){const m=msgs.get(b.dataset.ack);if(!m)return;m.acked=true;st.set('ack-'+m.id,true);drawMsgs();pub(topic+'/q',{t:'ack',id:m.id,l:lang,w:me,n:wn}).catch(()=>{m.acked=false;drawMsgs()});return}
+    if(b.dataset.q){sendAsk('',b.dataset.q);b.style.opacity=.5;setTimeout(()=>b.style.opacity='',1500);return}
+    switch(b.id){
+      case 'chg':$('feed').classList.add('hidden');$('pick').classList.remove('hidden');break;
+      case 'nmGo':goName();break;
+      case 'nmBack':$('nameStep').classList.add('hidden');$('pick').classList.remove('hidden');break;
+      case 'wsend':{const t=$('wtx').value.trim();if(t)sendAsk(t);break}
+      case 'wmic':wmic();break;
+    }
+  });
+  $('wtx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const t=$('wtx').value.trim();if(t)sendAsk(t)}});
+  function showName(){
+    const t=UI_T[lang];
+    $('nmT').textContent=t?t[12]:'Enter your name';$('nmGo').textContent=t?t[13]:'Start';
+    $('wname').placeholder=t?t[12]:'Enter your name';$('wname').value=wn;$('wname').style.borderColor='';
+    $('pick').classList.add('hidden');$('feed').classList.add('hidden');$('nameStep').classList.remove('hidden');
+    setTimeout(()=>$('wname').focus(),50);
+  }
+  function goName(){
+    const v=$('wname').value.trim().slice(0,20);
+    if(!v){$('wname').style.borderColor='var(--red)';$('wname').focus();return}
+    wn=v;st.set('wname',wn);$('nameStep').classList.add('hidden');start();
+  }
+  $('wname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goName()}});
+  if(!SR)$('wmic').classList.add('hidden');
+  if(lang&&L(lang)&&wn){$('pick').classList.add('hidden');$('feed').classList.remove('hidden');start()}
+  else if(lang&&L(lang))showName();
+  else status('', '');
+}
+}
+</script>
+</body>
+</html>
